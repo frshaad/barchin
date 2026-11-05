@@ -1,5 +1,12 @@
 {
   "HomePage": {
     "title": "سلام دنیا!"
+  },
+
+  "ThemeMode": {
+    "label": "حالت نمایش",
+    "light": "روشن",
+    "dark": "تاریک",
+    "system": "سیستم"
   }
 }

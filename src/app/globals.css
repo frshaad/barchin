@@ -1,6 +1,8 @@
 @layer theme, base, mui, components, utilities;
 @import 'tailwindcss';
 
+@custom-variant dark (&:where([data-dark], [data-dark] *));
+
 @theme inline {
   --font-sans: var(--font-app);
 }

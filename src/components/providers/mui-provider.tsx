@@ -1,6 +1,7 @@
 'use client'
 
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter'
+import CssBaseline from '@mui/material/CssBaseline'
 import { ThemeProvider } from '@mui/material/styles'
 import rtlPlugin from '@mui/stylis-plugin-rtl'
 import { useMemo } from 'react'
@@ -33,8 +34,11 @@ export function MuiProvider({ locale, children }: MuiProviderProps) {
   const cacheOptions = direction === 'rtl' ? rtlCacheOptions : ltrCacheOptions
 
   return (
-    <AppRouterCacheProvider options={cacheOptions}>
-      <ThemeProvider theme={theme}>{children}</ThemeProvider>
+    <AppRouterCacheProvider key={direction} options={cacheOptions}>
+      <ThemeProvider theme={theme} defaultMode="system" disableTransitionOnChange>
+        <CssBaseline />
+        {children}
+      </ThemeProvider>
     </AppRouterCacheProvider>
   )
 }

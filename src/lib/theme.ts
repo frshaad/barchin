@@ -6,6 +6,15 @@ export function createAppTheme(locale: Locale) {
   return createTheme({
     direction: localeDirections[locale],
 
+    cssVariables: {
+      colorSchemeSelector: 'data',
+    },
+
+    colorSchemes: {
+      light: true,
+      dark: true,
+    },
+
     typography: {
       fontFamily: 'var(--font-app), sans-serif',
     },

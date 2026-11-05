@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import InitColorSchemeScript from '@mui/material/InitColorSchemeScript'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
@@ -29,8 +30,15 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
   const direction = localeDirections[locale]
 
   return (
-    <html lang={locale} dir={direction} className={`${inter.variable} ${vazirmatn.variable}`}>
+    <html
+      lang={locale}
+      dir={direction}
+      className={`${inter.variable} ${vazirmatn.variable}`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-full flex-col">
+        <InitColorSchemeScript attribute="data" defaultMode="system" />
+
         <NextIntlClientProvider messages={messages}>
           <MuiProvider locale={locale}>{children}</MuiProvider>
         </NextIntlClientProvider>
