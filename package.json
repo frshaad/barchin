@@ -10,7 +10,9 @@
     "lint": "oxlint --max-warnings 0",
     "lint:fix": "oxlint --fix",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "pnpm fmt && pnpm lint && pnpm typecheck"
+    "pre-push": "pnpm run typecheck && pnpm run build",
+    "check": "pnpm fmt && pnpm lint && pnpm typecheck",
+    "prepare": "husky"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -18,16 +20,27 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
     "oxfmt": "^0.76.0",
     "oxlint": "^1.91.0",
     "oxlint-tsgolint": "^7.0.2005",
     "tailwindcss": "^4",
     "typescript": "^7.0.2"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": [
+      "oxfmt --write",
+      "oxlint"
+    ],
+    "*.{json,jsonc,css,scss,html,md,mdx}": "oxfmt --write"
   },
   "packageManager": "pnpm@12.17.0"
 }
