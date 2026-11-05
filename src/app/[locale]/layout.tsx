@@ -4,7 +4,8 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
-import { inter, jetbrainsMono, vazirmatn } from '@/app/fonts'
+import { inter, vazirmatn } from '@/app/fonts'
+import { MuiProvider } from '@/components/providers/mui-provider'
 import { localeDirections, routing } from '@/i18n/routing'
 import '@/app/globals.css'
 
@@ -28,13 +29,11 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
   const direction = localeDirections[locale]
 
   return (
-    <html
-      lang={locale}
-      dir={direction}
-      className={`${inter.variable} ${vazirmatn.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang={locale} dir={direction} className={`${inter.variable} ${vazirmatn.variable}`}>
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
+          <MuiProvider locale={locale}>{children}</MuiProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   )

@@ -1,4 +1,4 @@
-import { Inter, JetBrains_Mono, Vazirmatn } from 'next/font/google'
+import { Inter, Vazirmatn } from 'next/font/google'
 
 export const inter = Inter({
   subsets: ['latin'],
@@ -10,11 +10,4 @@ export const vazirmatn = Vazirmatn({
   subsets: ['arabic', 'latin'],
   variable: '--font-vazirmatn',
   display: 'swap',
-})
-
-export const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-  preload: false,
 })
