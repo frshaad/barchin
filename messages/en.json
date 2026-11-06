@@ -11,6 +11,29 @@
   },
 
   "BusinessRequest": {
+    "title": "Register your business",
+    "description": "Submit your business details to request a Barchin business account.",
+    "fields": {
+      "name": {
+        "label": "Business name",
+        "placeholder": "Enter your business name"
+      },
+      "phone": {
+        "label": "Contact number",
+        "placeholder": "Enter your contact number"
+      },
+      "address": {
+        "label": "Business address",
+        "placeholder": "Enter your business address",
+        "optional": "Optional"
+      }
+    },
+    "submit": "Submit request",
+    "submitting": "Submitting...",
+    "success": {
+      "title": "Request submitted successfully",
+      "description": "Your business registration request is pending review. We will update its status once it has been reviewed."
+    },
     "validation": {
       "name": {
         "min": "Business name must be at least 2 characters long.",
@@ -23,6 +46,18 @@
       "address": {
         "max": "Address cannot exceed 300 characters."
       }
+    },
+    "serverErrors": {
+      "BAD_REQUEST": "The request could not be processed. Please check your information and try again.",
+      "VALIDATION_ERROR": "Some of the submitted information is invalid.",
+      "UNAUTHENTICATED": "Your session has expired. Please sign in again.",
+      "FORBIDDEN": "You are not allowed to perform this action.",
+      "NOT_FOUND": "The requested resource could not be found.",
+      "CONFLICT": "This request conflicts with existing information.",
+      "PRECONDITION_FAILED": "The request cannot be completed in the current state.",
+      "RATE_LIMITED": "Too many requests. Please try again later.",
+      "SERVICE_UNAVAILABLE": "The service is temporarily unavailable. Please try again later.",
+      "INTERNAL_SERVER_ERROR": "Something went wrong. Please try again later."
     }
   }
 }

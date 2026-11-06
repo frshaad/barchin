@@ -4,7 +4,7 @@ import { createSafeActionClient } from 'next-safe-action'
 import * as z from 'zod'
 
 import { auth } from '@/lib/auth/server'
-import { isAppError, type AppErrorCode } from '@/lib/errors'
+import { AppError, isAppError, type AppErrorCode } from '@/lib/errors'
 
 type AppServerError = {
   code: AppErrorCode | 'INTERNAL_SERVER_ERROR'
@@ -27,4 +27,18 @@ export const actionClient = createSafeActionClient({
   },
 })
 
-export const authActionClient = actionClient.use(betterAuth(auth))
+export const authActionClient = actionClient.use(
+  betterAuth(auth, {
+    authorize: ({ authData, next }) => {
+      if (!authData) {
+        throw new AppError('UNAUTHENTICATED', 'Authentication is required.')
+      }
+
+      return next({
+        ctx: {
+          auth: authData,
+        },
+      })
+    },
+  }),
+)
