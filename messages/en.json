@@ -8,5 +8,21 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+
+  "BusinessRequest": {
+    "validation": {
+      "name": {
+        "min": "Business name must be at least 2 characters long.",
+        "max": "Business name cannot exceed 100 characters."
+      },
+      "phone": {
+        "required": "Phone number is required.",
+        "invalid": "Please enter a valid phone number."
+      },
+      "address": {
+        "max": "Address cannot exceed 300 characters."
+      }
+    }
   }
 }
