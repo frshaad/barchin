@@ -19,6 +19,10 @@ model User {
   accounts      Account[]
   passkeys      Passkey[]
 
+  businessMemberships BusinessMember[]
+  createdBusinesses   Business[]       @relation("BusinessCreator")
+  reviewedBusinesses  Business[]       @relation("BusinessReviewer")
+
   @@unique([email])
   @@map("user")
 }
@@ -88,4 +92,59 @@ model Passkey {
   @@index([userId])
   @@index([credentialID])
   @@map("passkey")
+}
+
+enum BusinessStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Business {
+  id      String  @id @default(cuid())
+  name    String
+  phone   String
+  address String?
+
+  status BusinessStatus @default(PENDING)
+
+  createdById String?
+  createdBy   User?   @relation("BusinessCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  reviewedById String?
+  reviewedBy   User?   @relation("BusinessReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  reviewedAt      DateTime?
+  rejectionReason String?
+
+  members BusinessMember[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@map("business")
+}
+
+enum BusinessMemberRole {
+  OWNER
+  MANAGER
+  BUYER
+}
+
+model BusinessMember {
+  id         String @id @default(cuid())
+  userId     String
+  businessId String
+
+  role BusinessMemberRole
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([businessId, userId])
+  @@index([userId])
+  @@map("business_member")
 }
