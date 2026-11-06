@@ -23,6 +23,8 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@better-auth/i18n": "^1.7.17",
+    "@better-auth/passkey": "^1.7.17",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -33,12 +35,14 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@t3-oss/env-nextjs": "^0.13.11",
+    "better-auth": "^1.7.17",
     "dotenv": "^18.0.9",
     "next": "16.4.5",
     "next-intl": "^4.14.9",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
     "stylis": "^4.4.0",
     "zod": "^4.6.7"
   },
