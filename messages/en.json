@@ -13,6 +13,8 @@
   "BusinessRequest": {
     "title": "Register your business",
     "description": "Submit your business details to request a Barchin business account.",
+    "submit": "Submit request",
+    "submitting": "Submitting...",
     "fields": {
       "name": {
         "label": "Business name",
@@ -28,8 +30,6 @@
         "optional": "Optional"
       }
     },
-    "submit": "Submit request",
-    "submitting": "Submitting...",
     "success": {
       "title": "Request submitted successfully",
       "description": "Your business registration request is pending review. We will update its status once it has been reviewed."
@@ -45,7 +45,8 @@
       },
       "address": {
         "max": "Address cannot exceed 300 characters."
-      }
+      },
+      "invalid": "Please enter a valid value."
     },
     "serverErrors": {
       "BAD_REQUEST": "The request could not be processed. Please check your information and try again.",

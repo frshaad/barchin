@@ -20,3 +20,15 @@
     font-family: var(--font-app), sans-serif;
   }
 }
+
+@layer components {
+  /* .phone-field-rtl .MuiInputBase-input {
+    direction: ltr;
+    text-align: left;
+  } */
+
+  .phone-field-rtl .MuiInputBase-input::placeholder {
+    direction: rtl;
+    text-align: right;
+  }
+}

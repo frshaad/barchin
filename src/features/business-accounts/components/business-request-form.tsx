@@ -9,22 +9,19 @@ import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { useHookFormAction } from '@next-safe-action/adapter-react-hook-form/hooks'
-import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
 
-import type { AppErrorCode } from '@/lib/errors'
+import { localeDirections } from '@/i18n/routing'
 
 import { createBusinessRequest } from '../actions'
 import { businessRequestSchema } from '../schema'
-
-type ServerErrorCode = AppErrorCode | 'INTERNAL_SERVER_ERROR'
 
 export function BusinessRequestForm() {
   const t = useTranslations('BusinessRequest')
   const tValidation = useTranslations('BusinessRequest.validation')
   const tServerErrors = useTranslations('BusinessRequest.serverErrors')
 
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  const isRtl = localeDirections[useLocale()] === 'rtl'
 
   const { form, action, handleSubmitWithAction } = useHookFormAction(
     createBusinessRequest,
@@ -38,18 +35,14 @@ export function BusinessRequestForm() {
         },
         mode: 'onBlur',
       },
-      actionProps: {
-        onSuccess: () => {
-          setIsSubmitted(true)
-        },
-      },
     },
   )
 
-  const { ref: nameRef, ...nameField } = form.register('name')
-  const { ref: phoneRef, ...phoneField } = form.register('phone')
+  const { errors } = form.formState
 
-  const { ref: addressRef, ...addressField } = form.register('address')
+  const nameField = form.register('name')
+  const phoneField = form.register('phone')
+  const addressField = form.register('address')
 
   const validationMessages: Record<string, string> = {
     'name.min': tValidation('name.min'),
@@ -59,27 +52,16 @@ export function BusinessRequestForm() {
     'address.max': tValidation('address.max'),
   }
 
-  const serverErrorMessages = {
-    BAD_REQUEST: tServerErrors('BAD_REQUEST'),
-    VALIDATION_ERROR: tServerErrors('VALIDATION_ERROR'),
-    UNAUTHENTICATED: tServerErrors('UNAUTHENTICATED'),
-    FORBIDDEN: tServerErrors('FORBIDDEN'),
-    NOT_FOUND: tServerErrors('NOT_FOUND'),
-    CONFLICT: tServerErrors('CONFLICT'),
-    PRECONDITION_FAILED: tServerErrors('PRECONDITION_FAILED'),
-    RATE_LIMITED: tServerErrors('RATE_LIMITED'),
-    SERVICE_UNAVAILABLE: tServerErrors('SERVICE_UNAVAILABLE'),
-    INTERNAL_SERVER_ERROR: tServerErrors('INTERNAL_SERVER_ERROR'),
-  } satisfies Record<ServerErrorCode, string>
-
   const getValidationMessage = (message?: string) => {
-    return message ? validationMessages[message] : undefined
+    if (!message) return ' '
+
+    return validationMessages[message] ?? tValidation('invalid')
   }
 
   const serverErrorCode = action.result.serverError?.code
-  const serverErrorMessage = serverErrorCode ? serverErrorMessages[serverErrorCode] : undefined
+  const serverErrorMessage = serverErrorCode ? tServerErrors(serverErrorCode) : undefined
 
-  if (isSubmitted) {
+  if (action.hasSucceeded) {
     return (
       <Alert severity="success">
         <Typography sx={{ fontWeight: 600 }}>{t('success.title')}</Typography>
@@ -92,6 +74,7 @@ export function BusinessRequestForm() {
     <Stack
       component="form"
       spacing={2.5}
+      aria-busy={action.isPending}
       onSubmit={(event) => {
         void handleSubmitWithAction(event)
       }}
@@ -115,11 +98,11 @@ export function BusinessRequestForm() {
 
       <TextField
         {...nameField}
-        inputRef={nameRef}
+        inputRef={nameField.ref}
         label={t('fields.name.label')}
         placeholder={t('fields.name.placeholder')}
-        error={!!form.formState.errors.name}
-        helperText={getValidationMessage(form.formState.errors.name?.message) ?? ' '}
+        error={!!errors.name}
+        helperText={getValidationMessage(errors.name?.message)}
         autoComplete="organization"
         required
         fullWidth
@@ -128,11 +111,12 @@ export function BusinessRequestForm() {
 
       <TextField
         {...phoneField}
-        inputRef={phoneRef}
+        inputRef={phoneField.ref}
+        className={isRtl ? 'phone-field-rtl' : undefined}
         label={t('fields.phone.label')}
         placeholder={t('fields.phone.placeholder')}
-        error={!!form.formState.errors.phone}
-        helperText={getValidationMessage(form.formState.errors.phone?.message) ?? ' '}
+        error={!!errors.phone}
+        helperText={getValidationMessage(errors.phone?.message)}
         type="tel"
         required
         fullWidth
@@ -144,17 +128,24 @@ export function BusinessRequestForm() {
             autoComplete: 'tel',
           },
         }}
+        sx={{
+          '& .MuiInputBase-input': {
+            direction: 'ltr',
+            textAlign: 'left',
+          },
+        }}
       />
 
       <TextField
         {...addressField}
-        inputRef={addressRef}
+        inputRef={addressField.ref}
         label={t('fields.address.label')}
         placeholder={t('fields.address.placeholder')}
-        error={!!form.formState.errors.address}
+        error={!!errors.address}
         helperText={
-          getValidationMessage(form.formState.errors.address?.message) ??
-          t('fields.address.optional')
+          errors.address
+            ? getValidationMessage(errors.address.message)
+            : t('fields.address.optional')
         }
         multiline
         minRows={3}
@@ -168,7 +159,9 @@ export function BusinessRequestForm() {
         size="large"
         fullWidth
         disabled={action.isPending}
-        startIcon={action.isPending ? <CircularProgress color="inherit" size={18} /> : undefined}
+        startIcon={
+          action.isPending ? <CircularProgress color="inherit" size={18} aria-hidden /> : undefined
+        }
       >
         {action.isPending ? t('submitting') : t('submit')}
       </Button>
