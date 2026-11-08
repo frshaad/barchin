@@ -1,20 +1,15 @@
 import 'server-only'
-import { PrismaPg } from '@prisma/adapter-pg'
+import type { PrismaClient } from '@/generated/prisma/client'
 
-import { PrismaClient } from '@/generated/prisma/client'
 import { serverEnv } from '@/lib/env/server'
+
+import { createPrismaClient } from './create-client'
 
 const globalForPrisma = globalThis as typeof globalThis & {
   prisma?: PrismaClient
 }
 
-function createPrismaClient() {
-  const adapter = new PrismaPg({ connectionString: serverEnv.DATABASE_URL })
-
-  return new PrismaClient({ adapter })
-}
-
-export const prisma = globalForPrisma.prisma ?? createPrismaClient()
+export const prisma = globalForPrisma.prisma ?? createPrismaClient(serverEnv.DATABASE_URL)
 
 if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma

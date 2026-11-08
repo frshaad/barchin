@@ -10,6 +10,17 @@
     "system": "System"
   },
 
+  "DemoLogin": {
+    "title": "Explore Barchin",
+    "description": "Sign in with the demo account to explore the application.",
+    "authenticated": "You are currently signed in with the demo account.",
+    "button": "Continue with demo account",
+    "signOut": "Sign out",
+    "loading": "Please wait...",
+    "signInError": "Unable to sign in with the demo account. Please try again.",
+    "signOutError": "Unable to sign out. Please try again."
+  },
+
   "BusinessRequest": {
     "title": "Register your business",
     "description": "Submit your business details to request a Barchin business account.",
