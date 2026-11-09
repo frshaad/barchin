@@ -21,6 +21,28 @@
     "signOutError": "Unable to sign out. Please try again."
   },
 
+  "BusinessAccounts": {
+    "title": "My business accounts",
+    "description": "View the business accounts and requests associated with your account.",
+    "newRequest": "Submit a new request",
+    "empty": {
+      "title": "No business accounts yet",
+      "description": "Get started by submitting a business account request."
+    },
+    "status": {
+      "PENDING": "Pending review",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "fields": {
+      "phone": "Contact number",
+      "address": "Address",
+      "createdAt": "Request date",
+      "reviewedAt": "Review date",
+      "rejectionReason": "Rejection reason"
+    }
+  },
+
   "BusinessRequest": {
     "title": "Register your business",
     "description": "Submit your business details to request a Barchin business account.",
