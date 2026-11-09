@@ -1,9 +1,9 @@
 import { BusinessRequestForm } from '@/features/business-accounts/components/business-request-form'
 
-export default function BusinessRequestPage() {
+export default function NewBusinessPage() {
   return (
-    <section className="container mx-auto max-w-xl">
+    <main className="container mx-auto max-w-xl px-4 py-8">
       <BusinessRequestForm />
-    </section>
+    </main>
   )
 }
