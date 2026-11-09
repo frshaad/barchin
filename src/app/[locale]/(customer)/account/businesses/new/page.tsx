@@ -1,19 +1,34 @@
-import { Suspense } from 'react'
+import type { Metadata } from 'next'
+
+import Box from '@mui/material/Box'
+import Paper from '@mui/material/Paper'
+import { getTranslations } from 'next-intl/server'
 
 import { BusinessRequestForm } from '@/features/business-accounts/components/business-request-form'
-import { BusinessRequestSkeleton } from '@/features/business-accounts/components/business-request-skeleton'
 import { requireSessionOrRedirect } from '@/lib/session'
 
-export default function NewBusinessPage() {
-  return (
-    <Suspense fallback={<BusinessRequestSkeleton />}>
-      <AuthenticatedBusinessRequest />
-    </Suspense>
-  )
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('BusinessRequest')
+
+  return {
+    title: t('title'),
+  }
 }
 
-async function AuthenticatedBusinessRequest() {
+export default async function NewBusinessPage() {
   await requireSessionOrRedirect()
 
-  return <BusinessRequestForm />
+  return (
+    <Box
+      sx={{
+        width: '100%',
+        maxWidth: 640,
+        mx: 'auto',
+      }}
+    >
+      <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 3 } }}>
+        <BusinessRequestForm />
+      </Paper>
+    </Box>
+  )
 }

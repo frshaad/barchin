@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react'
+
 import Alert from '@mui/material/Alert'
-import Button from '@mui/material/Button'
 import Divider from '@mui/material/Divider'
 import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
@@ -7,7 +8,6 @@ import Typography from '@mui/material/Typography'
 import { getLocale, getTranslations } from 'next-intl/server'
 
 import { getUserBusinesses } from '@/features/business-accounts/queries'
-import { Link } from '@/i18n/navigation'
 
 import { BusinessStatusBadge } from './business-status-badge'
 
@@ -21,7 +21,7 @@ function formatPhone(phone: string, locale: string) {
 
 type BusinessFieldProps = {
   label: string
-  children: React.ReactNode
+  children: ReactNode
   dir?: 'ltr' | 'rtl'
 }
 
@@ -73,12 +73,6 @@ export async function BusinessAccountsContent() {
           <Typography variant="body2" color="text.secondary">
             {t('empty.description')}
           </Typography>
-
-          <Link href="/account/businesses/new">
-            <Button component="span" variant="outlined" sx={{ mt: 1 }}>
-              {t('newRequest')}
-            </Button>
-          </Link>
         </Stack>
       </Paper>
     )

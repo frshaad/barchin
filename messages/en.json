@@ -21,6 +21,12 @@
     "signOutError": "Unable to sign out. Please try again."
   },
 
+  "AccountError": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. You can try again.",
+    "retry": "Try again"
+  },
+
   "BusinessAccounts": {
     "title": "My business accounts",
     "description": "View the business accounts and requests associated with your account.",
