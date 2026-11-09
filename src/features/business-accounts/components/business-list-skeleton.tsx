@@ -1,4 +1,3 @@
-import Box from '@mui/material/Box'
 import Paper from '@mui/material/Paper'
 import Skeleton from '@mui/material/Skeleton'
 import Stack from '@mui/material/Stack'
@@ -7,7 +6,6 @@ function BusinessCardSkeleton() {
   return (
     <Paper component="article" variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
       <Stack spacing={2.5}>
-        {/* Business header */}
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
           spacing={1.5}
@@ -22,7 +20,6 @@ function BusinessCardSkeleton() {
 
         <Skeleton variant="rectangular" height={1} />
 
-        {/* Business details */}
         <Stack
           direction="row"
           sx={{
@@ -50,42 +47,11 @@ function BusinessCardSkeleton() {
   )
 }
 
-export default function BusinessAccountsLoading() {
+export function BusinessListSkeleton() {
   return (
-    <Box
-      component="main"
-      sx={{
-        width: '100%',
-        maxWidth: 960,
-        mx: 'auto',
-        px: { xs: 2, sm: 3 },
-        py: { xs: 3, sm: 5 },
-      }}
-    >
-      <Stack spacing={3}>
-        {/* Page header */}
-        <Stack
-          direction={{ xs: 'column', sm: 'row' }}
-          spacing={2}
-          sx={{
-            alignItems: { xs: 'flex-start', sm: 'center' },
-            justifyContent: 'space-between',
-          }}
-        >
-          <Stack spacing={1}>
-            <Skeleton variant="text" width={200} height={36} />
-            <Skeleton variant="text" width={280} />
-          </Stack>
-
-          <Skeleton variant="rounded" width={140} height={36} />
-        </Stack>
-
-        {/* Business cards */}
-        <Stack spacing={2}>
-          <BusinessCardSkeleton />
-          <BusinessCardSkeleton />
-        </Stack>
-      </Stack>
-    </Box>
+    <Stack spacing={2}>
+      <BusinessCardSkeleton />
+      <BusinessCardSkeleton />
+    </Stack>
   )
 }
