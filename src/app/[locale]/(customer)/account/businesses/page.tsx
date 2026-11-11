@@ -20,11 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default function BusinessAccountsPage() {
-  return <AuthenticatedBusinessAccountsPage />
-}
-
-async function AuthenticatedBusinessAccountsPage() {
+export default async function BusinessAccountsPage() {
   await requireSessionOrRedirect()
 
   const t = await getTranslations('BusinessAccounts')
