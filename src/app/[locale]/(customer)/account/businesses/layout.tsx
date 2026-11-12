@@ -9,14 +9,11 @@ export const metadata: Metadata = {
   },
 }
 
-type BusinessesLayoutProps = {
-  children: React.ReactNode
-}
-
-export default function BusinessesLayout({ children }: BusinessesLayoutProps) {
+export default function BusinessAccountsLayout({
+  children,
+}: LayoutProps<'/[locale]/account/businesses'>) {
   return (
     <Box
-      component="main"
       sx={{
         width: '100%',
         maxWidth: 960,

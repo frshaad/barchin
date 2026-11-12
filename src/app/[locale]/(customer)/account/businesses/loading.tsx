@@ -1,3 +1,4 @@
+import Box from '@mui/material/Box'
 import Skeleton from '@mui/material/Skeleton'
 import Stack from '@mui/material/Stack'
 
@@ -6,24 +7,22 @@ import { BusinessListSkeleton } from '@/features/business-accounts/components/bu
 export default function BusinessAccountsLoading() {
   return (
     <Stack spacing={3}>
-      {/* Page header */}
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
         spacing={2}
         sx={{
-          alignItems: { xs: 'flex-start', sm: 'center' },
+          alignItems: { xs: 'stretch', sm: 'center' },
           justifyContent: 'space-between',
         }}
       >
-        <Stack spacing={1}>
+        <Box>
           <Skeleton variant="text" width={200} height={36} />
           <Skeleton variant="text" width={280} />
-        </Stack>
+        </Box>
 
         <Skeleton variant="rounded" width={140} height={36} />
       </Stack>
 
-      {/* Business list */}
       <BusinessListSkeleton />
     </Stack>
   )

@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react'
-
 import Alert from '@mui/material/Alert'
 import Divider from '@mui/material/Divider'
 import Paper from '@mui/material/Paper'
@@ -21,9 +19,8 @@ function formatPhone(phone: string, locale: string) {
 
 type BusinessFieldProps = {
   label: string
-  children: ReactNode
   dir?: 'ltr' | 'rtl'
-}
+} & React.PropsWithChildren
 
 function BusinessField({ label, children, dir }: BusinessFieldProps) {
   return (
@@ -58,15 +55,25 @@ export async function BusinessAccountsContent() {
 
   if (businesses.length === 0) {
     return (
-      <Paper variant="outlined" sx={{ p: { xs: 3, sm: 5 } }}>
+      <Paper
+        variant="outlined"
+        sx={{
+          minHeight: 220,
+          p: { xs: 3, sm: 5 },
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
         <Stack
           spacing={1.5}
           sx={{
             alignItems: 'center',
+            maxWidth: 420,
             textAlign: 'center',
           }}
         >
-          <Typography component="h2" variant="h6">
+          <Typography component="h2" variant="h6" sx={{ fontWeight: 600 }}>
             {t('empty.title')}
           </Typography>
 
@@ -88,7 +95,6 @@ export async function BusinessAccountsContent() {
           sx={{ p: { xs: 2, sm: 3 } }}
         >
           <Stack spacing={2.5}>
-            {/* Business header */}
             <Stack
               direction={{ xs: 'column', sm: 'row' }}
               spacing={1.5}
@@ -106,7 +112,6 @@ export async function BusinessAccountsContent() {
 
             <Divider />
 
-            {/* Business details */}
             <Stack
               direction="row"
               sx={{
@@ -134,7 +139,6 @@ export async function BusinessAccountsContent() {
               )}
             </Stack>
 
-            {/* Rejection reason */}
             {business.status === 'REJECTED' && business.rejectionReason && (
               <Alert severity="error" variant="outlined">
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
