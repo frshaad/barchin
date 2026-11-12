@@ -29,7 +29,7 @@ export const socialProviders = {
   },
 } as const satisfies BetterAuthOptions['socialProviders']
 
-export function createAuthOptions(prisma: PrismaClient): BetterAuthOptions {
+export function createAuthOptions(prisma: PrismaClient) {
   return {
     appName: siteConfig.name,
     baseURL: serverEnv.BETTER_AUTH_URL,
@@ -56,8 +56,8 @@ export function createAuthOptions(prisma: PrismaClient): BetterAuthOptions {
     user: {
       additionalFields: {
         role: {
-          type: 'string',
-          required: false,
+          type: ['user', 'admin'] as const,
+          required: true,
           defaultValue: 'user',
           input: false,
         },
@@ -84,5 +84,5 @@ export function createAuthOptions(prisma: PrismaClient): BetterAuthOptions {
         localeCookie: LOCALE_COOKIE_NAME,
       }),
     ],
-  }
+  } satisfies BetterAuthOptions
 }
