@@ -1,6 +1,4 @@
 import 'server-only'
-import type { Route } from 'next'
-
 import { getLocale } from 'next-intl/server'
 import { headers } from 'next/headers'
 import { cache } from 'react'
@@ -10,7 +8,7 @@ import { auth, type Session, type User } from '@/lib/auth/server'
 import { AppError } from '@/lib/errors'
 
 type RequireSessionOptions = Readonly<{
-  callbackURL?: Route
+  callbackURL?: string
 }>
 
 /**
@@ -81,4 +79,29 @@ export async function requireSessionOrRedirect(
       : '/login',
     locale,
   })
+}
+
+/**
+ * Requires an admin session or redirects to the appropriate page.
+ * Use in Admin Server Components and queries.
+ */
+export async function requireAdminOrRedirect(): Promise<Session> {
+  const session = await getSession()
+
+  if (!session) {
+    return requireSessionOrRedirect({
+      callbackURL: '/admin/business-requests',
+    })
+  }
+
+  if (session.user.role !== 'admin') {
+    const locale = await getLocale()
+
+    return redirect({
+      href: '/account/businesses',
+      locale,
+    })
+  }
+
+  return session
 }

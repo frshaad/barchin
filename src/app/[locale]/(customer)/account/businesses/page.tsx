@@ -10,19 +10,17 @@ import { Suspense } from 'react'
 import { BusinessAccountsContent } from '@/features/business-accounts/components/business-accounts-content'
 import { BusinessListSkeleton } from '@/features/business-accounts/components/business-list-skeleton'
 import { Link } from '@/i18n/navigation'
+import { createPageMetadata } from '@/lib/metadata'
 import { requireSessionOrRedirect } from '@/lib/session'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('BusinessAccounts')
 
-  return {
-    title: t('title'),
-  }
+  return createPageMetadata(t('title'))
 }
 
 export default async function BusinessAccountsPage() {
-  await requireSessionOrRedirect()
-
+  const session = await requireSessionOrRedirect()
   const t = await getTranslations('BusinessAccounts')
 
   return (
@@ -46,11 +44,27 @@ export default async function BusinessAccountsPage() {
           </Typography>
         </Box>
 
-        <Link href="/account/businesses/new">
-          <Button component="span" variant="contained">
-            {t('newRequest')}
-          </Button>
-        </Link>
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={1}
+          sx={{
+            flexShrink: 0,
+          }}
+        >
+          {session.user.role === 'admin' && (
+            <Link href="/admin/business-requests">
+              <Button component="span" variant="outlined" fullWidth>
+                {t('adminReview')}
+              </Button>
+            </Link>
+          )}
+
+          <Link href="/account/businesses/new">
+            <Button component="span" variant="contained" fullWidth>
+              {t('newRequest')}
+            </Button>
+          </Link>
+        </Stack>
       </Stack>
 
       {/* Business accounts */}

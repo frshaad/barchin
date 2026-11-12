@@ -5,14 +5,13 @@ import Paper from '@mui/material/Paper'
 import { getTranslations } from 'next-intl/server'
 
 import { BusinessRequestForm } from '@/features/business-accounts/components/business-request-form'
+import { createPageMetadata } from '@/lib/metadata'
 import { requireSessionOrRedirect } from '@/lib/session'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('BusinessRequest')
 
-  return {
-    title: t('title'),
-  }
+  return createPageMetadata(t('title'))
 }
 
 export default async function NewBusinessPage() {

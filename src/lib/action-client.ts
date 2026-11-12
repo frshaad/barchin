@@ -16,6 +16,7 @@ export const actionClient = createSafeActionClient({
       actionName: z.string().min(1, "Action's name must be added to action's metadata."),
     })
   },
+
   handleServerError(error, { metadata }): AppServerError {
     if (isAppError(error)) {
       return { code: error.code }
@@ -42,3 +43,11 @@ export const authActionClient = actionClient.use(
     },
   }),
 )
+
+export const adminActionClient = authActionClient.use(async ({ ctx, next }) => {
+  if (ctx.auth.user.role !== 'admin') {
+    throw new AppError('FORBIDDEN', 'Administrator access is required.')
+  }
+
+  return next()
+})

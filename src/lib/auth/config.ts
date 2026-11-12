@@ -56,7 +56,7 @@ export function createAuthOptions(prisma: PrismaClient): BetterAuthOptions {
     user: {
       additionalFields: {
         role: {
-          type: ['user', 'admin'],
+          type: 'string',
           required: false,
           defaultValue: 'user',
           input: false,

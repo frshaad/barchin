@@ -46,7 +46,8 @@
       "createdAt": "Request date",
       "reviewedAt": "Review date",
       "rejectionReason": "Rejection reason"
-    }
+    },
+    "adminReview": "Review requests"
   },
 
   "BusinessRequest": {
@@ -98,6 +99,58 @@
       "RATE_LIMITED": "Too many requests. Please try again later.",
       "SERVICE_UNAVAILABLE": "The service is temporarily unavailable. Please try again later.",
       "INTERNAL_SERVER_ERROR": "Something went wrong. Please try again later."
+    }
+  },
+
+  "BusinessReview": {
+    "title": "Business Request Review",
+    "description": "Review submitted business requests and decide whether to approve or reject them.",
+    "empty": {
+      "title": "No pending requests",
+      "description": "There are currently no new business requests waiting for review."
+    },
+    "fields": {
+      "phone": "Contact number",
+      "address": "Address",
+      "requester": "Submitted by",
+      "submittedAt": "Submission date",
+      "unknownRequester": "Unknown user"
+    },
+    "actions": {
+      "approve": "Approve request",
+      "approving": "Approving...",
+      "reject": "Reject request",
+      "rejecting": "Rejecting..."
+    },
+    "dialog": {
+      "title": "Reject business request",
+      "description": "Provide a reason for rejecting this request. The submitter will be able to see this reason.",
+      "reason": "Rejection reason",
+      "confirm": "Confirm rejection",
+      "cancel": "Cancel"
+    },
+    "validation": {
+      "reason": {
+        "min": "The rejection reason must contain at least 10 characters.",
+        "max": "The rejection reason cannot exceed 500 characters."
+      }
+    },
+    "serverErrors": {
+      "BAD_REQUEST": "The submitted request is invalid.",
+      "VALIDATION_ERROR": "The submitted information is invalid.",
+      "UNAUTHENTICATED": "You must be signed in to perform this action.",
+      "FORBIDDEN": "You are not authorized to perform this action.",
+      "NOT_FOUND": "The requested business request could not be found.",
+      "CONFLICT": "This request has already been reviewed or its status has changed.",
+      "PRECONDITION_FAILED": "The required conditions for this operation were not met.",
+      "RATE_LIMITED": "Too many requests. Please try again later.",
+      "SERVICE_UNAVAILABLE": "The service is temporarily unavailable.",
+      "INTERNAL_SERVER_ERROR": "An unexpected error occurred. Please try again."
+    },
+    "error": {
+      "title": "The admin panel could not be loaded",
+      "description": "An unexpected error occurred. You can try again.",
+      "retry": "Try again"
     }
   }
 }

@@ -5,42 +5,11 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { getLocale, getTranslations } from 'next-intl/server'
 
+import { InfoField } from '@/components/shared/info-field'
 import { getUserBusinesses } from '@/features/business-accounts/queries'
+import { formatPhone } from '@/lib/format-phone'
 
 import { BusinessStatusBadge } from './business-status-badge'
-
-function formatPhone(phone: string, locale: string) {
-  if (locale !== 'fa') return phone
-
-  const persianDigits = '۰۱۲۳۴۵۶۷۸۹'
-
-  return phone.replace(/\d/g, (digit) => persianDigits.charAt(Number(digit)))
-}
-
-type BusinessFieldProps = {
-  label: string
-  dir?: 'ltr' | 'rtl'
-} & React.PropsWithChildren
-
-function BusinessField({ label, children, dir }: BusinessFieldProps) {
-  return (
-    <Stack
-      spacing={0.5}
-      sx={{
-        flex: 1,
-        minWidth: { xs: '100%', sm: 200 },
-      }}
-    >
-      <Typography variant="caption" color="text.secondary">
-        {label}
-      </Typography>
-
-      <Typography variant="body2" dir={dir}>
-        {children}
-      </Typography>
-    </Stack>
-  )
-}
 
 export async function BusinessAccountsContent() {
   const [businesses, t, locale] = await Promise.all([
@@ -120,22 +89,22 @@ export async function BusinessAccountsContent() {
                 rowGap: 2.5,
               }}
             >
-              <BusinessField label={t('fields.phone')} dir="ltr">
+              <InfoField label={t('fields.phone')} dir="ltr">
                 {formatPhone(business.phone, locale)}
-              </BusinessField>
+              </InfoField>
 
               {business.address && (
-                <BusinessField label={t('fields.address')}>{business.address}</BusinessField>
+                <InfoField label={t('fields.address')}>{business.address}</InfoField>
               )}
 
-              <BusinessField label={t('fields.createdAt')}>
+              <InfoField label={t('fields.createdAt')}>
                 {dateFormatter.format(business.createdAt)}
-              </BusinessField>
+              </InfoField>
 
               {business.reviewedAt && (
-                <BusinessField label={t('fields.reviewedAt')}>
+                <InfoField label={t('fields.reviewedAt')}>
                   {dateFormatter.format(business.reviewedAt)}
-                </BusinessField>
+                </InfoField>
               )}
             </Stack>
 
