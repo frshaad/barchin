@@ -97,7 +97,7 @@ export async function BusinessReviewContent() {
 
               <InfoField label={t('fields.requester')}>
                 <Stack spacing={0.25}>
-                  <Typography variant="body2">
+                  <Typography variant="body2" dir="ltr">
                     {request.createdBy?.name ||
                       request.createdBy?.email ||
                       t('fields.unknownRequester')}

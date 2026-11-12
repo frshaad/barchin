@@ -1,13 +1,10 @@
-import type { ReactNode } from 'react'
-
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 
 type InfoFieldProps = {
   label: string
-  children: ReactNode
   dir?: 'ltr' | 'rtl'
-}
+} & React.PropsWithChildren
 
 export function InfoField({ label, children, dir }: InfoFieldProps) {
   return (
@@ -22,9 +19,9 @@ export function InfoField({ label, children, dir }: InfoFieldProps) {
         {label}
       </Typography>
 
-      <Typography variant="body2" dir={dir}>
+      <Stack sx={{ typography: 'body2' }} dir={dir}>
         {children}
-      </Typography>
+      </Stack>
     </Stack>
   )
 }
