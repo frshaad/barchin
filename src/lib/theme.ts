@@ -18,5 +18,13 @@ export function createAppTheme(locale: Locale) {
     typography: {
       fontFamily: 'var(--font-app), sans-serif',
     },
+
+    components: {
+      MuiStack: {
+        defaultProps: {
+          useFlexGap: true,
+        },
+      },
+    },
   })
 }
