@@ -41,6 +41,7 @@ export function createAuthOptions(prisma: PrismaClient) {
 
     emailAndPassword: {
       enabled: true,
+      autoSignIn: true,
       minPasswordLength: 8,
       maxPasswordLength: 128,
     },

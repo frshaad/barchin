@@ -10,6 +10,64 @@
     "system": "System"
   },
 
+  "Auth": {
+    "signIn": {
+      "title": "Sign in to Barchin",
+      "description": "Sign in to continue and access your account.",
+      "fields": {
+        "email": "Email address",
+        "password": "Password"
+      },
+      "rememberMe": "Remember me on this device",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "footerPrompt": "Don't have an account?",
+      "footerLink": "Sign up",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "description": "Create an account to get started with Barchin.",
+      "fields": {
+        "name": "Full name",
+        "email": "Email address",
+        "password": "Password",
+        "confirmPassword": "Confirm password"
+      },
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "footerPrompt": "Already have an account?",
+      "footerLink": "Sign in",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "validation": {
+      "email": {
+        "invalid": "Please enter a valid email address.",
+        "max": "Email address is too long."
+      },
+      "password": {
+        "required": "Password is required.",
+        "min": "Password must be at least 8 characters.",
+        "max": "Password cannot exceed 128 characters.",
+        "mismatch": "Passwords do not match."
+      },
+      "name": {
+        "min": "Name must be at least 2 characters.",
+        "max": "Name cannot exceed 100 characters."
+      }
+    },
+    "errors": {
+      "invalidCredentials": "The email address or password is incorrect.",
+      "emailAlreadyExists": "An account with this email already exists. Sign in or use another email address.",
+      "rateLimited": "Too many attempts. Please try again later.",
+      "signIn": "Unable to sign in. Please try again.",
+      "signUp": "Unable to create your account. Please try again.",
+      "network": "Unable to connect to the authentication service. Check your internet connection."
+    }
+  },
+
   "DemoLogin": {
     "title": "Explore Barchin",
     "description": "Sign in with the demo account to explore the application.",
