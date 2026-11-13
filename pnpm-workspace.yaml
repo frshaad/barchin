@@ -6,3 +6,5 @@ allowBuilds:
   prisma: false
   sharp: false
   unrs-resolver: false
+minimumReleaseAgeExclude:
+  - '@oxlint-tsgolint/win32-arm64@7.0.2007'
