@@ -13,10 +13,6 @@ export const serverEnv = createEnv({
     GITHUB_CLIENT_SECRET: z.string(),
 
     SEED_MODE: z.stringbool().default(false),
-
-    DEMO_ENABLED: z.stringbool().default(false),
-    DEMO_EMAIL: z.email().optional(),
-    DEMO_PASSWORD: z.string().optional(),
   },
   experimental__runtimeEnv: process.env,
   emptyStringAsUndefined: true,
