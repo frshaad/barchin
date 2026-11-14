@@ -25,6 +25,14 @@ export function createAppTheme(locale: Locale) {
           useFlexGap: true,
         },
       },
+
+      MuiButton: {
+        styleOverrides: {
+          root: {
+            textTransform: 'none',
+          },
+        },
+      },
     },
   })
 }
