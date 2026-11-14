@@ -5,6 +5,7 @@ import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
+import Grid from '@mui/material/Grid'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useLocale, useTranslations } from 'next-intl'
@@ -79,38 +80,46 @@ export function SocialSignInButtons({ mode, hasOAuthError = false }: SocialSignI
         </Alert>
       )}
 
-      {providers.map((provider) => {
-        const Icon = providerIcons[provider]
-        const isPending = pendingProvider === provider
+      <Grid container spacing={1.5}>
+        {providers.map((provider) => {
+          const Icon = providerIcons[provider]
+          const isPending = pendingProvider === provider
+          const providerName = t(`providers.${provider}`)
 
-        return (
-          <Button
-            key={provider}
-            variant="outlined"
-            color="inherit"
-            size="large"
-            fullWidth
-            disabled={pendingProvider !== null}
-            aria-busy={isPending}
-            startIcon={
-              isPending ? (
-                <CircularProgress size={18} color="inherit" />
-              ) : (
-                <Icon size={20} color="default" />
-              )
-            }
-            onClick={() => {
-              void handleSignIn(provider)
-            }}
-          >
-            {isPending
-              ? t('loading')
-              : t('continueWith', {
-                  provider: t(`providers.${provider}`),
-                })}
-          </Button>
-        )
-      })}
+          return (
+            <Grid key={provider} size={6}>
+              <Button
+                variant="outlined"
+                color="inherit"
+                fullWidth
+                size="large"
+                disabled={pendingProvider !== null}
+                aria-busy={isPending}
+                startIcon={
+                  isPending ? (
+                    <CircularProgress size={18} color="inherit" />
+                  ) : (
+                    <Icon size={18} color={provider === 'github' ? 'currentColor' : 'default'} />
+                  )
+                }
+                onClick={() => {
+                  void handleSignIn(provider)
+                }}
+                sx={{
+                  borderColor: 'divider',
+                  color: 'text.primary',
+                  '&:hover': {
+                    borderColor: 'text.secondary',
+                    bgcolor: 'action.hover',
+                  },
+                }}
+              >
+                {isPending ? t('loading') : providerName}
+              </Button>
+            </Grid>
+          )
+        })}
+      </Grid>
     </Stack>
   )
 }
