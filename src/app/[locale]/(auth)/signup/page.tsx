@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 
+import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { getLocale, getTranslations } from 'next-intl/server'
 
 import { AuthCard } from '@/features/auth/components/auth-card'
 import { EmailSignUpForm } from '@/features/auth/components/email-sign-up-form'
+import { SocialSignInButtons } from '@/features/auth/components/social-sign-in-buttons'
 import { Link, redirect } from '@/i18n/navigation'
 import { createPageMetadata } from '@/lib/metadata'
 import { getSession } from '@/lib/session'
@@ -22,8 +24,15 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-export default async function SignUpPage() {
-  const [session, locale, t] = await Promise.all([
+type SignupPageProps = {
+  searchParams: Promise<{
+    oauthError?: string
+  }>
+}
+
+export default async function SignUpPage({ searchParams }: SignupPageProps) {
+  const [{ oauthError }, session, locale, t] = await Promise.all([
+    searchParams,
     getSession(),
     getLocale(),
     getTranslations('Auth'),
@@ -56,7 +65,11 @@ export default async function SignUpPage() {
         </Typography>
       }
     >
-      <EmailSignUpForm />
+      <Stack spacing={2.5}>
+        <EmailSignUpForm />
+
+        <SocialSignInButtons mode="signUp" hasOAuthError={oauthError === '1'} />
+      </Stack>
     </AuthCard>
   )
 }

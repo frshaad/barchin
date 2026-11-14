@@ -42,6 +42,16 @@
       "showPassword": "نمایش رمز عبور",
       "hidePassword": "مخفی کردن رمز عبور"
     },
+    "social": {
+      "divider": "یا ادامه با",
+      "continueWith": "ادامه با {provider}",
+      "error": "ورود با این سرویس انجام نشد. لطفاً دوباره تلاش کنید.",
+      "loading": "لطفاً منتظر بمانید...",
+      "providers": {
+        "google": "گوگل",
+        "github": "گیت‌هاب"
+      }
+    },
     "validation": {
       "email": {
         "invalid": "آدرس ایمیل معتبر نیست.",

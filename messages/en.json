@@ -42,6 +42,16 @@
       "showPassword": "Show password",
       "hidePassword": "Hide password"
     },
+    "social": {
+      "divider": "Or continue with",
+      "continueWith": "Continue with {provider}",
+      "error": "Unable to authenticate with this provider. Please try again.",
+      "loading": "Please wait...",
+      "providers": {
+        "google": "Google",
+        "github": "GitHub"
+      }
+    },
     "validation": {
       "email": {
         "invalid": "Please enter a valid email address.",
