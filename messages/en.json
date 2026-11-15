@@ -75,6 +75,17 @@
       "signIn": "Unable to sign in. Please try again.",
       "signUp": "Unable to create your account. Please try again.",
       "network": "Unable to connect to the authentication service. Check your internet connection."
+    },
+    "passkey": {
+      "registration": {
+        "name": "Passkey name",
+        "namePlaceholder": "e.g. MacBook Touch ID",
+        "nameHelper": "Choose a name to recognize this passkey later. This is optional.",
+        "submit": "Add passkey",
+        "submitting": "Waiting for your device...",
+        "success": "Your passkey was registered successfully.",
+        "error": "Unable to register your passkey. Please try again."
+      }
     }
   },
 
