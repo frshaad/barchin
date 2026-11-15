@@ -85,6 +85,16 @@
         "submitting": "Waiting for your device...",
         "success": "Your passkey was registered successfully.",
         "error": "Unable to register your passkey. Please try again."
+      },
+      "list": {
+        "empty": "You haven't registered any passkeys yet.",
+        "unnamed": "Unnamed passkey",
+        "singleDevice": "Device-bound",
+        "multiDevice": "Multi-device",
+        "unknownDevice": "Unknown device",
+        "backedUp": "Backed up",
+        "notBackedUp": "Not backed up",
+        "createdAt": "Added on {date}"
       }
     }
   },

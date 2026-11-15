@@ -85,6 +85,16 @@
         "submitting": "در انتظار پاسخ دستگاه...",
         "success": "Passkey با موفقیت ثبت شد.",
         "error": "ثبت Passkey انجام نشد. لطفاً دوباره تلاش کن."
+      },
+      "list": {
+        "empty": "هنوز هیچ Passkey ثبت نکرده‌ای.",
+        "unnamed": "Passkey بدون نام",
+        "singleDevice": "مخصوص یک دستگاه",
+        "multiDevice": "چنددستگاهی",
+        "unknownDevice": "دستگاه ناشناخته",
+        "backedUp": "دارای نسخه پشتیبان",
+        "notBackedUp": "بدون نسخه پشتیبان",
+        "createdAt": "تاریخ ثبت: {date}"
       }
     }
   },
