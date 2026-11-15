@@ -7,7 +7,8 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { InfoField } from '@/components/shared/info-field'
 import { BusinessStatusBadge } from '@/features/business-accounts/components/business-status-badge'
 import { getPendingBusinessRequests } from '@/features/business-review/queries'
-import { formatPhone } from '@/lib/format-phone'
+import { createDateFormatter } from '@/lib/formatters/date'
+import { formatPhone } from '@/lib/formatters/phone'
 
 import { BusinessReviewActions } from './business-review-actions'
 
@@ -18,8 +19,7 @@ export async function BusinessReviewContent() {
     getLocale(),
   ])
 
-  const dateFormatter = new Intl.DateTimeFormat(locale, {
-    dateStyle: 'medium',
+  const dateFormatter = createDateFormatter(locale, {
     timeStyle: 'short',
   })
 
