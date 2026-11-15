@@ -8,10 +8,12 @@ import TextField from '@mui/material/TextField'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
+import { useRouter } from '@/i18n/navigation'
 import { authClient } from '@/lib/auth/client'
 
 export function PasskeyRegistrationForm() {
   const t = useTranslations('Auth.passkey')
+  const router = useRouter()
 
   const [name, setName] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -31,6 +33,7 @@ export function PasskeyRegistrationForm() {
         onSuccess() {
           setName('')
           setStatus('success')
+          router.refresh()
         },
         onResponse() {
           setIsSubmitting(false)

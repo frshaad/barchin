@@ -95,6 +95,20 @@
         "backedUp": "Backed up",
         "notBackedUp": "Not backed up",
         "createdAt": "Added on {date}"
+      },
+      "actions": {
+        "rename": "Rename",
+        "delete": "Delete",
+        "renameTitle": "Rename passkey",
+        "deleteTitle": "Delete passkey?",
+        "deleteDescription": "This passkey will no longer be available for signing in. You may need another sign-in method to access your account.",
+        "name": "Passkey name",
+        "save": "Save changes",
+        "saving": "Saving...",
+        "confirmDelete": "Delete passkey",
+        "deleting": "Deleting...",
+        "cancel": "Cancel",
+        "error": "The operation failed. Please try again."
       }
     }
   },

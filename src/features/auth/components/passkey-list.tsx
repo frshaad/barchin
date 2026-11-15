@@ -9,6 +9,8 @@ import { headers } from 'next/headers'
 import { auth } from '@/lib/auth/server'
 import { createDateFormatter } from '@/lib/formatters/date'
 
+import { PasskeyActions } from './passkey-actions'
+
 export async function PasskeyList() {
   const requestHeaders = await headers()
   const locale = await getLocale()
@@ -61,6 +63,8 @@ export async function PasskeyList() {
                   {t('list.createdAt', { date: createdAt })}
                 </Typography>
               )}
+
+              <PasskeyActions id={passkey.id} name={passkey.name} />
             </Stack>
           </Paper>
         )

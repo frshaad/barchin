@@ -7,6 +7,8 @@ import Typography from '@mui/material/Typography'
 import { getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
 
+import { PasskeyList } from '@/features/auth/components/passkey-list'
+import { PasskeyRegistrationForm } from '@/features/auth/components/passkey-registration-form'
 import { BusinessAccountsContent } from '@/features/business-accounts/components/business-accounts-content'
 import { BusinessListSkeleton } from '@/features/business-accounts/components/business-list-skeleton'
 import { Link } from '@/i18n/navigation'
@@ -71,6 +73,10 @@ export default async function BusinessAccountsPage() {
       <Suspense fallback={<BusinessListSkeleton />}>
         <BusinessAccountsContent />
       </Suspense>
+
+      <PasskeyRegistrationForm />
+
+      <PasskeyList />
     </Stack>
   )
 }

@@ -95,6 +95,20 @@
         "backedUp": "دارای نسخه پشتیبان",
         "notBackedUp": "بدون نسخه پشتیبان",
         "createdAt": "تاریخ ثبت: {date}"
+      },
+      "actions": {
+        "rename": "تغییر نام",
+        "delete": "حذف",
+        "renameTitle": "تغییر نام Passkey",
+        "deleteTitle": "حذف Passkey؟",
+        "deleteDescription": "این Passkey دیگر برای ورود قابل استفاده نخواهد بود. برای دسترسی به حساب، ممکن است به روش ورود دیگری نیاز داشته باشی.",
+        "name": "نام Passkey",
+        "save": "ذخیره تغییرات",
+        "saving": "در حال ذخیره...",
+        "confirmDelete": "حذف Passkey",
+        "deleting": "در حال حذف...",
+        "cancel": "انصراف",
+        "error": "عملیات انجام نشد. لطفاً دوباره تلاش کن."
       }
     }
   },

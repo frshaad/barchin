@@ -19,3 +19,4 @@ export type Session = typeof auth.$Infer.Session
 export type User = Session['user']
 export type OAuthProvider = keyof typeof socialProviders
 export type AuthMethod = 'email' | 'passkey' | OAuthProvider
+export type Passkey = Awaited<ReturnType<typeof auth.api.listPasskeys>>[number]
