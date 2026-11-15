@@ -109,7 +109,7 @@ export function EmailSignInForm() {
         inputRef={emailRef}
         label={t('signIn.fields.email')}
         type="email"
-        autoComplete="email"
+        autoComplete="username webauthn"
         required
         fullWidth
         error={Boolean(errors.email)}

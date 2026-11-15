@@ -4,7 +4,7 @@ import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import CircularProgress from '@mui/material/CircularProgress'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { useRouter } from '@/i18n/navigation'
 import { authClient } from '@/lib/auth/client'
@@ -17,24 +17,66 @@ export function PasskeySignInButton() {
 
   const [status, setStatus] = useState<Status>('idle')
 
+  useEffect(() => {
+    let isActive = true
+
+    async function enableConditionalUI() {
+      if (
+        typeof PublicKeyCredential === 'undefined' ||
+        typeof PublicKeyCredential.isConditionalMediationAvailable !== 'function'
+      ) {
+        return
+      }
+
+      try {
+        const isAvailable = await PublicKeyCredential.isConditionalMediationAvailable()
+
+        if (!isActive || !isAvailable) return
+
+        await authClient.signIn.passkey(
+          { autoFill: true },
+          {
+            onSuccess() {
+              if (isActive) {
+                router.replace('/account/businesses')
+              }
+            },
+          },
+        )
+      } catch {
+        // Conditional UI is optional. Keep the explicit button available.
+      }
+    }
+
+    void enableConditionalUI()
+
+    return () => {
+      isActive = false
+    }
+  }, [router])
+
   async function handleSignIn() {
-    await authClient.signIn.passkey(
-      {},
-      {
-        onRequest() {
-          setStatus('pending')
+    try {
+      await authClient.signIn.passkey(
+        { autoFill: false },
+        {
+          onRequest() {
+            setStatus('pending')
+          },
+          onError() {
+            setStatus('error')
+          },
+          onSuccess() {
+            router.replace('/account/businesses')
+          },
+          onResponse() {
+            setStatus((current) => (current === 'pending' ? 'idle' : current))
+          },
         },
-        onError() {
-          setStatus('error')
-        },
-        onSuccess() {
-          router.push('/account/businesses')
-        },
-        onResponse() {
-          setStatus((current) => (current === 'pending' ? 'idle' : current))
-        },
-      },
-    )
+      )
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
