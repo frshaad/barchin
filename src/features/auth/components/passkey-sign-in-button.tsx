@@ -28,27 +28,23 @@ export function PasskeySignInButton() {
         return
       }
 
-      try {
-        const isAvailable = await PublicKeyCredential.isConditionalMediationAvailable()
+      const isAvailable = await PublicKeyCredential.isConditionalMediationAvailable()
 
-        if (!isActive || !isAvailable) return
+      if (!isActive || !isAvailable) return
 
-        await authClient.signIn.passkey(
-          { autoFill: true },
-          {
-            onSuccess() {
-              if (isActive) {
-                router.replace('/account/businesses')
-              }
-            },
+      await authClient.signIn.passkey(
+        { autoFill: true },
+        {
+          onSuccess() {
+            if (isActive) {
+              router.replace('/account/businesses')
+            }
           },
-        )
-      } catch {
-        // Conditional UI is optional. Keep the explicit button available.
-      }
+        },
+      )
     }
 
-    void enableConditionalUI()
+    void enableConditionalUI().catch(() => {})
 
     return () => {
       isActive = false

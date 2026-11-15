@@ -1,3 +1,4 @@
+import { getAuthenticatorName } from '@better-auth/passkey'
 import Alert from '@mui/material/Alert'
 import Chip from '@mui/material/Chip'
 import Paper from '@mui/material/Paper'
@@ -29,6 +30,9 @@ export async function PasskeyList() {
   return (
     <Stack spacing={1.5}>
       {passkeys.map((passkey) => {
+        const displayName =
+          passkey.name || getAuthenticatorName(passkey.aaguid) || t('list.unnamed')
+
         const deviceType =
           passkey.deviceType === 'multiDevice'
             ? t('list.multiDevice')
@@ -44,7 +48,7 @@ export async function PasskeyList() {
           <Paper key={passkey.id} variant="outlined" sx={{ p: 2 }}>
             <Stack spacing={1}>
               <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                {passkey.name || t('list.unnamed')}
+                {displayName}
               </Typography>
 
               <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
@@ -64,7 +68,7 @@ export async function PasskeyList() {
                 </Typography>
               )}
 
-              <PasskeyActions id={passkey.id} name={passkey.name} />
+              <PasskeyActions id={passkey.id} name={displayName} />
             </Stack>
           </Paper>
         )

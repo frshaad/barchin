@@ -1,7 +1,7 @@
 import type { BetterAuthOptions } from 'better-auth'
 
 import { i18n, locales as authLocales, type TranslationDictionary } from '@better-auth/i18n'
-import { passkey } from '@better-auth/passkey'
+import { getAuthenticatorName, passkey } from '@better-auth/passkey'
 import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { haveIBeenPwned, lastLoginMethod } from 'better-auth/plugins'
 
@@ -76,6 +76,11 @@ export function createAuthOptions(prisma: PrismaClient) {
         rpID: authUrl.hostname,
         rpName: siteConfig.name,
         origin: authUrl.origin,
+        registration: {
+          afterVerification: async ({ verification }) => ({
+            name: getAuthenticatorName(verification.registrationInfo?.aaguid),
+          }),
+        },
       }),
 
       i18n({
