@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 
 import { AuthCard } from '@/features/auth/components/auth-card'
 import { EmailSignInForm } from '@/features/auth/components/email-sign-in-form'
+import { PasskeySignInButton } from '@/features/auth/components/passkey-sign-in-button'
 import { SocialSignInButtons } from '@/features/auth/components/social-sign-in-buttons'
 import { Link, redirect } from '@/i18n/navigation'
 import { createPageMetadata } from '@/lib/metadata'
@@ -69,6 +70,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <EmailSignInForm />
 
         <SocialSignInButtons mode="signIn" hasOAuthError={oauthError === '1'} />
+
+        <PasskeySignInButton />
       </Stack>
     </AuthCard>
   )

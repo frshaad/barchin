@@ -109,6 +109,11 @@
         "deleting": "Deleting...",
         "cancel": "Cancel",
         "error": "The operation failed. Please try again."
+      },
+      "signIn": {
+        "submit": "Sign in with a passkey",
+        "loading": "Waiting for your device...",
+        "error": "Passkey sign-in couldn't be completed. Please try again or use another sign-in method."
       }
     }
   },
