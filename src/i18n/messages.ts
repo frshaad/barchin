@@ -1,7 +1,7 @@
-import type enMessages from '@/../messages/fa.json'
+import type faMessages from '@/../messages/fa.json'
 import type { Locale } from '@/i18n/routing'
 
-export type Messages = typeof enMessages
+export type Messages = typeof faMessages
 
 const messageLoaders = {
   en: () => import('@/../messages/en.json').then(({ default: messages }) => messages),

@@ -10,7 +10,7 @@ type AppServerError = {
   code: AppErrorCode | 'INTERNAL_SERVER_ERROR'
 }
 
-export const actionClient = createSafeActionClient({
+const actionClient = createSafeActionClient({
   defineMetadataSchema() {
     return z.object({
       actionName: z.string().min(1, "Action's name must be added to action's metadata."),

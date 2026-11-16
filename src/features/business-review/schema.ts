@@ -4,7 +4,7 @@ export const businessReviewIdSchema = z.object({
   businessId: z.string().min(1),
 })
 
-export const rejectionReasonSchema = z
+const rejectionReasonSchema = z
   .string()
   .trim()
   .min(10, { error: 'reason.min' })

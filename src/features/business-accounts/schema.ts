@@ -24,6 +24,3 @@ export const businessRequestSchema = z.object({
     .transform((value) => value || undefined)
     .optional(),
 })
-
-export type BusinessRequestInput = z.input<typeof businessRequestSchema>
-export type BusinessRequestData = z.output<typeof businessRequestSchema>

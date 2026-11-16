@@ -2,7 +2,7 @@ import { defineRouting } from 'next-intl/routing'
 
 export const LOCALE_COOKIE_NAME = 'NEXT_LOCALE'
 
-export const locales = ['en', 'fa'] as const
+const locales = ['en', 'fa'] as const
 
 export type Locale = (typeof locales)[number]
 

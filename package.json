@@ -22,7 +22,9 @@
     "db:seed": "prisma db seed",
     "db:reset": "prisma migrate reset && prisma generate && prisma db seed",
     "db:studio": "prisma studio",
-    "prepare": "husky"
+    "prepare": "husky",
+    "knip": "dotenv run -- knip",
+    "knip:production": "dotenv run -- knip --production"
   },
   "dependencies": {
     "@better-auth/i18n": "^1.7.22",
@@ -65,6 +67,7 @@
     "@types/stylis": "^4.2.7",
     "babel-plugin-react-compiler": "1.0.0",
     "husky": "^9.1.7",
+    "knip": "^6.45.1",
     "lint-staged": "^17.6.0",
     "oxfmt": "^0.78.0",
     "oxlint": "^1.93.0",

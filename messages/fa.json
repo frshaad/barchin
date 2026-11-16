@@ -248,17 +248,6 @@
       "title": "بارگذاری پنل مدیریت با مشکل مواجه شد",
       "description": "یک خطای غیرمنتظره رخ داده است. می‌توانید دوباره تلاش کنید.",
       "retry": "تلاش مجدد"
-    },
-    "passkey": {
-      "registration": {
-        "name": "نام Passkey",
-        "namePlaceholder": "مثلاً MacBook Touch ID",
-        "nameHelper": "یک نام برای شناسایی این Passkey انتخاب کن. وارد کردن نام اختیاری است.",
-        "submit": "افزودن Passkey",
-        "submitting": "در انتظار پاسخ دستگاه...",
-        "success": "Passkey با موفقیت ثبت شد.",
-        "error": "ثبت Passkey انجام نشد. لطفاً دوباره تلاش کن."
-      }
     }
   }
 }
