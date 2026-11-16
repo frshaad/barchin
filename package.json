@@ -27,8 +27,8 @@
     "knip:production": "dotenv run -- knip --production"
   },
   "dependencies": {
-    "@better-auth/i18n": "^1.7.22",
-    "@better-auth/passkey": "^1.7.22",
+    "@better-auth/i18n": "^1.7.25",
+    "@better-auth/passkey": "^1.7.25",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -43,7 +43,7 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@t3-oss/env-nextjs": "^0.13.11",
-    "better-auth": "^1.7.22",
+    "better-auth": "^1.7.25",
     "dotenv": "^18.0.10",
     "next": "16.4.6",
     "next-intl": "^4.15.1",
@@ -84,5 +84,5 @@
     ],
     "*.{json,jsonc,css,scss,html,md,mdx}": "oxfmt --write"
   },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.21.0"
 }
