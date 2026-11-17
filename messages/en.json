@@ -249,5 +249,11 @@
       "description": "An unexpected error occurred. You can try again.",
       "retry": "Try again"
     }
+  },
+
+  "CustomerLayout": {
+    "businesses": "My businesses",
+    "login": "Sign in",
+    "signup": "Sign up"
   }
 }
