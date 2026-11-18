@@ -16,5 +16,6 @@ export const auth = betterAuth({
 })
 
 export type Session = typeof auth.$Infer.Session
+export type User = (typeof auth.$Infer.Session)['user']
 export type OAuthProvider = keyof typeof socialProviders
 export type Passkey = Awaited<ReturnType<typeof auth.api.listPasskeys>>[number]

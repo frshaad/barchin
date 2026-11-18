@@ -7,6 +7,7 @@ import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
 import { getTranslations } from 'next-intl/server'
 
+import { CustomerUserMenu } from '@/components/layouts/customer/customer-user-menu'
 import { Link } from '@/i18n/navigation'
 import { getSession } from '@/lib/session'
 
@@ -36,19 +37,11 @@ export async function CustomerHeader() {
 
           <Stack direction="row" sx={{ alignItems: 'center' }} spacing={1}>
             {session ? (
-              <>
-                <Link href="/account/businesses" style={{ textDecoration: 'none' }}>
-                  <Button color="inherit">{t('businesses')}</Button>
-                </Link>
-
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ display: { xs: 'none', sm: 'block' } }}
-                >
-                  {session.user.name}
-                </Typography>
-              </>
+              <CustomerUserMenu
+                name={session.user.name}
+                email={session.user.email}
+                image={session.user.image}
+              />
             ) : (
               <>
                 <Link href="/login" style={{ textDecoration: 'none' }}>

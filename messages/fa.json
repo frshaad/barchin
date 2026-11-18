@@ -254,6 +254,13 @@
   "CustomerLayout": {
     "businesses": "کسب‌وکارهای من",
     "login": "ورود",
-    "signup": "ثبت‌نام"
+    "signup": "ثبت‌نام",
+    "userMenu": {
+      "openMenu": "باز کردن منوی حساب {name}",
+      "businesses": "کسب‌وکارهای من",
+      "signOut": "خروج از حساب",
+      "signingOut": "در حال خروج...",
+      "signOutError": "خروج از حساب انجام نشد. لطفاً دوباره تلاش کنید."
+    }
   }
 }

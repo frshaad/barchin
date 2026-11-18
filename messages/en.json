@@ -254,6 +254,13 @@
   "CustomerLayout": {
     "businesses": "My businesses",
     "login": "Sign in",
-    "signup": "Sign up"
+    "signup": "Sign up",
+    "userMenu": {
+      "openMenu": "Open account menu for {name}",
+      "businesses": "My businesses",
+      "signOut": "Sign out",
+      "signingOut": "Signing out...",
+      "signOutError": "Could not sign out. Please try again."
+    }
   }
 }
