@@ -262,5 +262,33 @@
       "signingOut": "در حال خروج...",
       "signOutError": "خروج از حساب انجام نشد. لطفاً دوباره تلاش کنید."
     }
+  },
+
+  "AdminLayout": {
+    "brand": "پنل مدیریت",
+    "storefront": "مشاهده فروشگاه",
+    "openNavigation": "باز کردن منوی مدیریت",
+    "navigation": {
+      "label": "ناوبری مدیریت",
+      "groups": {
+        "overview": "نمای کلی",
+        "businesses": "کسب‌وکارها",
+        "catalog": "کاتالوگ",
+        "commerce": "تجارت",
+        "users": "کاربران",
+        "system": "سیستم"
+      },
+      "items": {
+        "dashboard": "داشبورد",
+        "businessRequests": "درخواست‌های کسب‌وکار",
+        "allBusinesses": "همه کسب‌وکارها",
+        "products": "محصولات",
+        "categories": "دسته‌بندی‌ها",
+        "orders": "سفارش‌ها",
+        "customers": "مشتریان",
+        "adminUsers": "مدیران",
+        "settings": "تنظیمات"
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import Box from '@mui/material/Box'
+import { AdminShell } from '@/components/layouts/admin/admin-shell'
 
 export const metadata: Metadata = {
   robots: {
@@ -10,17 +10,5 @@ export const metadata: Metadata = {
 }
 
 export default function AdminLayout({ children }: LayoutProps<'/[locale]/admin'>) {
-  return (
-    <Box
-      sx={{
-        width: '100%',
-        maxWidth: 1120,
-        mx: 'auto',
-        px: { xs: 2, sm: 3 },
-        py: { xs: 3, sm: 5 },
-      }}
-    >
-      {children}
-    </Box>
-  )
+  return <AdminShell>{children}</AdminShell>
 }

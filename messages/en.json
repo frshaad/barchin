@@ -262,5 +262,33 @@
       "signingOut": "Signing out...",
       "signOutError": "Could not sign out. Please try again."
     }
+  },
+
+  "AdminLayout": {
+    "brand": "Admin Panel",
+    "storefront": "View storefront",
+    "openNavigation": "Open admin navigation",
+    "navigation": {
+      "label": "Admin navigation",
+      "groups": {
+        "overview": "OVERVIEW",
+        "businesses": "BUSINESSES",
+        "catalog": "CATALOG",
+        "commerce": "COMMERCE",
+        "users": "USERS",
+        "system": "SYSTEM"
+      },
+      "items": {
+        "dashboard": "Dashboard",
+        "businessRequests": "Business requests",
+        "allBusinesses": "All businesses",
+        "products": "Products",
+        "categories": "Categories",
+        "orders": "Orders",
+        "customers": "Customers",
+        "adminUsers": "Administrators",
+        "settings": "Settings"
+      }
+    }
   }
 }
