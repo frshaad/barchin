@@ -25,18 +25,23 @@ const providers = Object.keys(providerIcons) as OAuthProvider[]
 
 type SocialSignInButtonsProps = {
   mode: 'signIn' | 'signUp'
+  callbackURL?: string
   hasOAuthError?: boolean
 }
 
-export function SocialSignInButtons({ mode, hasOAuthError = false }: SocialSignInButtonsProps) {
+export function SocialSignInButtons({
+  mode,
+  callbackURL = '/account/businesses',
+  hasOAuthError = false,
+}: SocialSignInButtonsProps) {
   const t = useTranslations('Auth.social')
   const locale = useLocale()
 
   const [pendingProvider, setPendingProvider] = useState<OAuthProvider | null>(null)
   const [hasError, setHasError] = useState(false)
 
-  const callbackURL = getPathname({
-    href: '/account/businesses',
+  const localizedCallbackURL = getPathname({
+    href: callbackURL as never,
     locale,
   })
 
@@ -45,6 +50,11 @@ export function SocialSignInButtons({ mode, hasOAuthError = false }: SocialSignI
     locale,
   })
 
+  const errorCallbackURL = `${errorPath}?${new URLSearchParams({
+    oauthError: '1',
+    callbackURL,
+  }).toString()}`
+
   async function handleSignIn(provider: OAuthProvider) {
     setPendingProvider(provider)
     setHasError(false)
@@ -52,8 +62,8 @@ export function SocialSignInButtons({ mode, hasOAuthError = false }: SocialSignI
     try {
       const { error } = await authClient.signIn.social({
         provider,
-        callbackURL,
-        errorCallbackURL: `${errorPath}?oauthError=1`,
+        callbackURL: localizedCallbackURL,
+        errorCallbackURL,
       })
 
       if (error) {

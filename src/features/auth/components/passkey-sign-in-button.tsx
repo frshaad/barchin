@@ -11,7 +11,11 @@ import { authClient } from '@/lib/auth/client'
 
 type Status = 'idle' | 'pending' | 'error'
 
-export function PasskeySignInButton() {
+type PasskeySignInButtonProps = {
+  callbackURL: string
+}
+
+export function PasskeySignInButton({ callbackURL }: PasskeySignInButtonProps) {
   const t = useTranslations('Auth.passkey.signIn')
   const router = useRouter()
 
@@ -37,7 +41,7 @@ export function PasskeySignInButton() {
         {
           onSuccess() {
             if (isActive) {
-              router.replace('/account/businesses')
+              router.replace(callbackURL as never)
             }
           },
         },
@@ -49,7 +53,7 @@ export function PasskeySignInButton() {
     return () => {
       isActive = false
     }
-  }, [router])
+  }, [callbackURL, router])
 
   async function handleSignIn() {
     try {
@@ -63,7 +67,7 @@ export function PasskeySignInButton() {
             setStatus('error')
           },
           onSuccess() {
-            router.replace('/account/businesses')
+            router.replace(callbackURL as never)
           },
           onResponse() {
             setStatus((current) => (current === 'pending' ? 'idle' : current))

@@ -17,7 +17,11 @@ import { authClient } from '@/lib/auth/client'
 import { signInSchema, type SignInFormValues } from '../schemas'
 import { AuthPasswordField } from './auth-password-field'
 
-export function EmailSignInForm() {
+type EmailSignInFormProps = {
+  callbackURL: string
+}
+
+export function EmailSignInForm({ callbackURL }: EmailSignInFormProps) {
   const t = useTranslations('Auth')
   const tValidation = useTranslations('Auth.validation')
   const router = useRouter()
@@ -40,10 +44,11 @@ export function EmailSignInForm() {
           email: values.email,
           password: values.password,
           rememberMe: values.rememberMe,
+          callbackURL,
         },
         {
           onSuccess() {
-            router.replace('/account/businesses')
+            router.replace(callbackURL as never)
           },
           onError({ error }) {
             const message =
