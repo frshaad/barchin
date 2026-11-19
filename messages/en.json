@@ -290,5 +290,23 @@
         "settings": "Settings"
       }
     }
+  },
+
+  "AccountSettings": {
+    "profile": {
+      "title": "Profile information",
+      "description": "Manage your account's display name.",
+      "name": "Display name",
+      "email": "Email address",
+      "save": "Save changes",
+      "success": "Your profile has been updated successfully.",
+      "errors": {
+        "updateFailed": "Could not update your profile. Please try again."
+      },
+      "validation": {
+        "nameTooShort": "Name must be at least 2 characters.",
+        "nameTooLong": "Name cannot exceed 32 characters."
+      }
+    }
   }
 }

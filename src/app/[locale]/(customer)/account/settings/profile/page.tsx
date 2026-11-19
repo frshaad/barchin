@@ -1,0 +1,56 @@
+import Box from '@mui/material/Box'
+import Container from '@mui/material/Container'
+import Paper from '@mui/material/Paper'
+import Stack from '@mui/material/Stack'
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
+import { getTranslations } from 'next-intl/server'
+
+import { ProfileForm } from '@/features/account/components/profile-form'
+import { requireSessionOrRedirect } from '@/lib/session'
+
+export default async function ProfilePage() {
+  const session = await requireSessionOrRedirect({ callbackURL: '/account/settings/profile' })
+
+  const t = await getTranslations('AccountSettings.profile')
+
+  return (
+    <Container maxWidth="sm" sx={{ py: { xs: 4, sm: 6 } }}>
+      <Stack spacing={3}>
+        <Stack spacing={1}>
+          <Box
+            component="h1"
+            sx={{
+              typography: 'h5',
+              fontWeight: 700,
+              m: 0,
+            }}
+          >
+            {t('title')}
+          </Box>
+
+          <Typography color="text.secondary" variant="body2">
+            {t('description')}
+          </Typography>
+        </Stack>
+
+        <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
+          <Stack spacing={5}>
+            <ProfileForm name={session.user.name} />
+
+            <TextField
+              label={t('email')}
+              value={session.user.email}
+              fullWidth
+              slotProps={{
+                input: {
+                  readOnly: true,
+                },
+              }}
+            />
+          </Stack>
+        </Paper>
+      </Stack>
+    </Container>
+  )
+}
