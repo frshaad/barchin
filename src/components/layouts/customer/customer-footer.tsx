@@ -1,10 +1,13 @@
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
+import { getTranslations } from 'next-intl/server'
 
 const currentYear = new Date().getFullYear()
 
-export function CustomerFooter() {
+export async function CustomerFooter() {
+  const t = await getTranslations('Common')
+
   return (
     <Box
       component="footer"
@@ -16,7 +19,7 @@ export function CustomerFooter() {
     >
       <Container maxWidth="lg">
         <Typography variant="body2" color="text.secondary">
-          © {currentYear} Barchin
+          © {currentYear} {t('brand')}
         </Typography>
       </Container>
     </Box>

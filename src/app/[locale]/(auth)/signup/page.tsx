@@ -13,10 +13,16 @@ import { getSession } from '@/lib/session'
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()
-  const t = await getTranslations({ locale, namespace: 'Auth' })
 
-  return createPageMetadata(t('signUp.title'), {
-    description: t('signUp.description'),
+  const [t, tCommon] = await Promise.all([
+    getTranslations({ locale, namespace: 'Auth' }),
+    getTranslations({ locale, namespace: 'Common' }),
+  ])
+
+  return createPageMetadata(t('signUp.title', { brand: tCommon('brand') }), {
+    description: t('signUp.description', {
+      brand: tCommon('brand'),
+    }),
     robots: {
       index: false,
       follow: true,
@@ -31,11 +37,12 @@ type SignupPageProps = {
 }
 
 export default async function SignUpPage({ searchParams }: SignupPageProps) {
-  const [{ oauthError }, session, locale, t] = await Promise.all([
+  const [{ oauthError }, session, locale, t, tCommon] = await Promise.all([
     searchParams,
     getSession(),
     getLocale(),
     getTranslations('Auth'),
+    getTranslations('Common'),
   ])
 
   if (session) {
@@ -44,8 +51,8 @@ export default async function SignUpPage({ searchParams }: SignupPageProps) {
 
   return (
     <AuthCard
-      title={t('signUp.title')}
-      description={t('signUp.description')}
+      title={t('signUp.title', { brand: tCommon('brand') })}
+      description={t('signUp.description', { brand: tCommon('brand') })}
       footer={
         <Typography
           variant="body2"

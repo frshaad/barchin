@@ -15,10 +15,16 @@ import { getSession } from '@/lib/session'
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()
-  const t = await getTranslations({ locale, namespace: 'Auth' })
 
-  return createPageMetadata(t('signIn.title'), {
-    description: t('signIn.description'),
+  const [t, tCommon] = await Promise.all([
+    getTranslations({ locale, namespace: 'Auth' }),
+    getTranslations({ locale, namespace: 'Common' }),
+  ])
+
+  return createPageMetadata(t('signIn.title', { brand: tCommon('brand') }), {
+    description: t('signIn.description', {
+      brand: tCommon('brand'),
+    }),
     robots: {
       index: false,
       follow: true,
@@ -34,11 +40,12 @@ type LoginPageProps = {
 }
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
-  const [{ callbackURL, oauthError }, session, locale, t] = await Promise.all([
+  const [{ callbackURL, oauthError }, session, locale, t, tCommon] = await Promise.all([
     searchParams,
     getSession(),
     getLocale(),
     getTranslations('Auth'),
+    getTranslations('Common'),
   ])
 
   const safeCallbackURL = getSafeCallbackURL(callbackURL)
@@ -49,8 +56,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
   return (
     <AuthCard
-      title={t('signIn.title')}
-      description={t('signIn.description')}
+      title={t('signIn.title', { brand: tCommon('brand') })}
+      description={t('signIn.description', { brand: tCommon('brand') })}
       footer={
         <Typography
           variant="body2"

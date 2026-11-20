@@ -1,13 +1,33 @@
+import type { Metadata } from 'next'
+
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 
 import { ProfileForm } from '@/features/account/components/profile-form'
+import { createPageMetadata } from '@/lib/metadata'
 import { requireSessionOrRedirect } from '@/lib/session'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale()
+
+  const t = await getTranslations({
+    locale,
+    namespace: 'AccountSettings.profile',
+  })
+
+  return createPageMetadata(t('title'), {
+    description: t('description'),
+    robots: {
+      index: false,
+      follow: false,
+    },
+  })
+}
 
 export default async function ProfilePage() {
   const [session, t] = await Promise.all([

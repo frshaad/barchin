@@ -12,7 +12,11 @@ import { Link } from '@/i18n/navigation'
 import { getSession } from '@/lib/session'
 
 export async function CustomerHeader() {
-  const [session, t] = await Promise.all([getSession(), getTranslations('CustomerLayout')])
+  const [session, t, tCommon] = await Promise.all([
+    getSession(),
+    getTranslations('CustomerLayout'),
+    getTranslations('Common'),
+  ])
 
   return (
     <AppBar
@@ -29,7 +33,7 @@ export async function CustomerHeader() {
         <Toolbar disableGutters sx={{ minHeight: 64, gap: 2 }}>
           <Link href="/" style={{ textDecoration: 'none' }}>
             <Typography variant="h6" sx={{ fontWeight: 700 }} color="text.primary">
-              Barchin
+              {tCommon('brand')}
             </Typography>
           </Link>
 

@@ -1,4 +1,8 @@
 {
+  "Common": {
+    "brand": "Barchin"
+  },
+
   "HomePage": {
     "title": "Hello world!"
   },
@@ -12,7 +16,7 @@
 
   "Auth": {
     "signIn": {
-      "title": "Sign in to Barchin",
+      "title": "Sign in to {brand}",
       "description": "Sign in to continue and access your account.",
       "fields": {
         "email": "Email address",
@@ -28,7 +32,7 @@
     },
     "signUp": {
       "title": "Create your account",
-      "description": "Create an account to get started with Barchin.",
+      "description": "Create an account to get started with {brand}.",
       "fields": {
         "name": "Full name",
         "email": "Email address",
@@ -149,7 +153,7 @@
 
   "BusinessRequest": {
     "title": "Register your business",
-    "description": "Submit your business details to request a Barchin business account.",
+    "description": "Submit your business details to request a {brand} business account.",
     "submit": "Submit request",
     "submitting": "Submitting...",
     "fields": {
