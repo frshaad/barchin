@@ -260,7 +260,8 @@
       "businesses": "My businesses",
       "signOut": "Sign out",
       "signingOut": "Signing out...",
-      "signOutError": "Could not sign out. Please try again."
+      "signOutError": "Could not sign out. Please try again.",
+      "profile": "Profile"
     }
   },
 

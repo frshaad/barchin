@@ -15,8 +15,8 @@ export default function ProfileLoading() {
         <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
           <Stack spacing={3}>
             <Skeleton variant="rounded" height={56} />
-            <Skeleton variant="rounded" width={140} height={36} />
             <Skeleton variant="rounded" height={56} />
+            <Skeleton variant="rounded" width={120} height={36} />
           </Stack>
         </Paper>
       </Stack>

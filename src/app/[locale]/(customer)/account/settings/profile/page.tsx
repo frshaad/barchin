@@ -10,9 +10,12 @@ import { ProfileForm } from '@/features/account/components/profile-form'
 import { requireSessionOrRedirect } from '@/lib/session'
 
 export default async function ProfilePage() {
-  const session = await requireSessionOrRedirect({ callbackURL: '/account/settings/profile' })
-
-  const t = await getTranslations('AccountSettings.profile')
+  const [session, t] = await Promise.all([
+    requireSessionOrRedirect({
+      callbackURL: '/account/settings/profile',
+    }),
+    getTranslations('AccountSettings.profile'),
+  ])
 
   return (
     <Container maxWidth="sm" sx={{ py: { xs: 4, sm: 6 } }}>
@@ -35,9 +38,7 @@ export default async function ProfilePage() {
         </Stack>
 
         <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
-          <Stack spacing={5}>
-            <ProfileForm name={session.user.name} />
-
+          <Stack spacing={3}>
             <TextField
               label={t('email')}
               value={session.user.email}
@@ -48,6 +49,8 @@ export default async function ProfilePage() {
                 },
               }}
             />
+
+            <ProfileForm name={session.user.name} />
           </Stack>
         </Paper>
       </Stack>

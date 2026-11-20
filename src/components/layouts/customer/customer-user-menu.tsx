@@ -1,5 +1,6 @@
 'use client'
 
+import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined'
 import Logout from '@mui/icons-material/Logout'
 import Storefront from '@mui/icons-material/Storefront'
 import Alert from '@mui/material/Alert'
@@ -8,6 +9,7 @@ import Box from '@mui/material/Box'
 import Divider from '@mui/material/Divider'
 import IconButton from '@mui/material/IconButton'
 import ListItemIcon from '@mui/material/ListItemIcon'
+import ListItemText from '@mui/material/ListItemText'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import Snackbar from '@mui/material/Snackbar'
@@ -19,6 +21,7 @@ import { useId, useState, type MouseEvent } from 'react'
 
 import type { User } from '@/lib/auth/server'
 
+import { Link } from '@/i18n/navigation'
 import { useRouter } from '@/i18n/navigation'
 import { authClient } from '@/lib/auth/client'
 
@@ -171,6 +174,13 @@ export function CustomerUserMenu({ email, name, image }: CustomerUserMenuProps) 
         </Box>
 
         <Divider />
+
+        <MenuItem component={Link} href="/account/settings/profile" onClick={handleClose}>
+          <ListItemIcon>
+            <AccountCircleOutlinedIcon fontSize="small" />
+          </ListItemIcon>
+          <ListItemText>{t('profile')}</ListItemText>
+        </MenuItem>
 
         <MenuItem onClick={handleNavigate} divider>
           <ListItemIcon>

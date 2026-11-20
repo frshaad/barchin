@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
+import { useRouter } from '@/i18n/navigation'
 import { authClient } from '@/lib/auth/client'
 
 import { profileSchema, type ProfileInput } from '../profile.schema'
@@ -20,6 +21,8 @@ type ProfileFormProps = {
 
 export function ProfileForm({ name }: ProfileFormProps) {
   const t = useTranslations('AccountSettings.profile')
+  const router = useRouter()
+
   const [snackbar, setSnackbar] = useState<{
     message: string
     severity: 'success' | 'error'
@@ -28,6 +31,7 @@ export function ProfileForm({ name }: ProfileFormProps) {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting, isDirty },
   } = useForm<ProfileInput>({
     resolver: zodResolver(profileSchema),
@@ -36,15 +40,15 @@ export function ProfileForm({ name }: ProfileFormProps) {
 
   async function onSubmit(values: ProfileInput) {
     await authClient.updateUser(
-      {
-        name: values.name,
-      },
+      { name: values.name },
       {
         onError() {
           setSnackbar({ message: t('errors.updateFailed'), severity: 'error' })
         },
         onSuccess() {
+          reset({ name: values.name })
           setSnackbar({ message: t('success'), severity: 'success' })
+          router.refresh()
         },
       },
     )
@@ -63,6 +67,7 @@ export function ProfileForm({ name }: ProfileFormProps) {
     <>
       <Stack
         component="form"
+        spacing={3}
         onSubmit={(event) => {
           void handleSubmit(onSubmit)(event)
         }}
