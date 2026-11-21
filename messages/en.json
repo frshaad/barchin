@@ -312,6 +312,33 @@
         "nameTooShort": "Name must be at least 2 characters.",
         "nameTooLong": "Name cannot exceed 32 characters."
       }
+    },
+    "password": {
+      "title": "Change password",
+      "description": "For your account security, change your password periodically.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "revokeOtherSessions": "Sign out of other active sessions",
+      "save": "Change password",
+      "success": "Your password has been changed successfully.",
+      "setPassword": "Set password",
+      "setSuccess": "Your password has been set successfully.",
+      "errors": {
+        "changeFailed": "Unable to change your password. Check your current password and try again.",
+        "setFailed": "Unable to set your password. Please try again.",
+        "currentPasswordIncorrect": "Your current password is incorrect."
+      },
+      "validation": {
+        "currentPasswordRequired": "Current password is required.",
+        "passwordTooShort": "Password must be at least 8 characters.",
+        "passwordTooLong": "Password must not exceed 128 characters.",
+        "confirmPasswordRequired": "Password confirmation is required.",
+        "passwordsDoNotMatch": "Passwords do not match.",
+        "passwordMustBeDifferent": "The new password must be different from the current one."
+      }
     }
   }
 }

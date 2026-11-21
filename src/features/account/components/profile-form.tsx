@@ -13,7 +13,7 @@ import { useForm } from 'react-hook-form'
 import { useRouter } from '@/i18n/navigation'
 import { authClient } from '@/lib/auth/client'
 
-import { profileSchema, type ProfileInput } from '../profile.schema'
+import { profileSchema, type ProfileInput } from '../schemas/profile.schema'
 
 type ProfileFormProps = {
   name: string

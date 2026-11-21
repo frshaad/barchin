@@ -312,6 +312,33 @@
         "nameTooShort": "نام باید حداقل ۲ کاراکتر باشد.",
         "nameTooLong": "نام نمی‌تواند بیشتر از ۳۲ کاراکتر باشد."
       }
+    },
+    "password": {
+      "title": "تغییر رمز عبور",
+      "description": "برای امنیت حساب خود، رمز عبور خود را به‌صورت دوره‌ای تغییر دهید.",
+      "currentPassword": "رمز عبور فعلی",
+      "newPassword": "رمز عبور جدید",
+      "confirmPassword": "تکرار رمز عبور جدید",
+      "showPassword": "نمایش رمز عبور",
+      "hidePassword": "مخفی کردن رمز عبور",
+      "revokeOtherSessions": "خروج از سایر دستگاه‌ها و نشست‌های فعال",
+      "save": "تغییر رمز عبور",
+      "success": "رمز عبور با موفقیت تغییر کرد.",
+      "setPassword": "تنظیم رمز عبور",
+      "setSuccess": "رمز عبور با موفقیت تنظیم شد.",
+      "errors": {
+        "changeFailed": "تغییر رمز عبور انجام نشد. رمز فعلی را بررسی کنید و دوباره تلاش کنید.",
+        "setFailed": "تنظیم رمز عبور انجام نشد. لطفاً دوباره تلاش کنید.",
+        "currentPasswordIncorrect": "رمز عبور فعلی اشتباه است."
+      },
+      "validation": {
+        "currentPasswordRequired": "وارد کردن رمز عبور فعلی الزامی است.",
+        "passwordTooShort": "رمز عبور باید حداقل ۸ کاراکتر باشد.",
+        "passwordTooLong": "رمز عبور نمی‌تواند بیشتر از ۱۲۸ کاراکتر باشد.",
+        "confirmPasswordRequired": "تکرار رمز عبور الزامی است.",
+        "passwordsDoNotMatch": "رمزهای عبور مطابقت ندارند.",
+        "passwordMustBeDifferent": "رمز عبور جدید باید با رمز فعلی متفاوت باشد."
+      }
     }
   }
 }
