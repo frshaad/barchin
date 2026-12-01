@@ -7,6 +7,7 @@ import Stack from '@mui/material/Stack'
 import { getLocale, getTranslations } from 'next-intl/server'
 
 import { PasswordForm } from '@/features/account/components/password-form'
+import { SessionsSection } from '@/features/account/components/sessions-section'
 import { SetPasswordForm } from '@/features/account/components/set-password-form'
 import { hasPassword } from '@/features/account/queries'
 import { createPageMetadata } from '@/lib/metadata'
@@ -68,6 +69,8 @@ export default async function PasswordPage() {
         <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
           {passwordExists ? <PasswordForm /> : <SetPasswordForm />}
         </Paper>
+
+        <SessionsSection />
       </Stack>
     </Container>
   )

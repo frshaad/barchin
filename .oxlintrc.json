@@ -12,7 +12,7 @@
     "promise"
   ],
   "options": {
-    "typeAware": true,
+    // "typeAware": true,
     "reportUnusedDisableDirectives": "warn"
   },
   "categories": {

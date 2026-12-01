@@ -339,6 +339,46 @@
         "passwordsDoNotMatch": "رمزهای عبور مطابقت ندارند.",
         "passwordMustBeDifferent": "رمز عبور جدید باید با رمز فعلی متفاوت باشد."
       }
+    },
+    "sessions": {
+      "title": "نشست‌های فعال",
+      "description": "دستگاه‌هایی که در حال حاضر به حساب شما وارد شده‌اند را مدیریت کنید.",
+      "count": "{count, plural, =0 {هیچ نشست فعالی وجود ندارد} other {# نشست فعال}}",
+      "status": {
+        "current": "نشست فعلی"
+      },
+      "actions": {
+        "refresh": "به‌روزرسانی",
+        "refreshing": "در حال به‌روزرسانی",
+        "revoke": "لغو نشست",
+        "revokeOthers": "لغو سایر نشست‌ها",
+        "retry": "تلاش مجدد"
+      },
+      "device": {
+        "Desktop": "دسکتاپ",
+        "Mobile": "موبایل",
+        "Tablet": "تبلت",
+        "TV": "تلویزیون",
+        "Wearable": "دستگاه پوشیدنی",
+        "Embedded": "دستگاه Embedded",
+        "Unknown": "دستگاه نامشخص"
+      },
+      "messages": {
+        "ipUnavailable": "IP در دسترس نیست",
+        "loadError": "دریافت نشست‌ها با مشکل مواجه شد.",
+        "revokeError": "لغو نشست انجام نشد. لطفاً دوباره تلاش کنید.",
+        "revokeOthersError": "لغو سایر نشست‌ها انجام نشد. لطفاً دوباره تلاش کنید.",
+        "empty": "هیچ نشست فعالی وجود ندارد."
+      },
+      "dialog": {
+        "revokeOthersTitle": "سایر نشست‌ها لغو شوند؟",
+        "revokeOthersDescription": "تمام نشست‌های دیگر از حساب شما خارج می‌شوند. نشست فعلی شما همچنان فعال باقی خواهد ماند.",
+        "confirm": "لغو نشست‌ها",
+        "cancel": "انصراف"
+      },
+      "relativeTime": {
+        "lastActive": "آخرین فعالیت {time}"
+      }
     }
   }
 }
