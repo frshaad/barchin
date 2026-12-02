@@ -34,6 +34,7 @@ type OperationError = 'revokeError' | 'revokeOthersError' | 'revokeAllError'
 
 export function SessionsSection() {
   const t = useTranslations('AccountSettings.sessions')
+  const tTitle = useTranslations('AccountSettings.security.sessions')
   const router = useRouter()
 
   const { data: sessionData } = authClient.useSession()
@@ -136,7 +137,7 @@ export function SessionsSection() {
         spacing={1.5}
       >
         <Box>
-          <Typography variant="h6">{t('title')}</Typography>
+          <Typography variant="h6">{tTitle('title')}</Typography>
 
           <Typography variant="body2" color="text.secondary">
             {t('count', { count: sessions.length })}
