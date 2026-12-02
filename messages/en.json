@@ -81,39 +81,6 @@
       "network": "Unable to connect to the authentication service. Check your internet connection."
     },
     "passkey": {
-      "registration": {
-        "name": "Passkey name",
-        "namePlaceholder": "e.g. MacBook Touch ID",
-        "nameHelper": "Choose a name to recognize this passkey later. This is optional.",
-        "submit": "Add passkey",
-        "submitting": "Waiting for your device...",
-        "success": "Your passkey was registered successfully.",
-        "error": "Unable to register your passkey. Please try again."
-      },
-      "list": {
-        "empty": "You haven't registered any passkeys yet.",
-        "unnamed": "Unnamed passkey",
-        "singleDevice": "Device-bound",
-        "multiDevice": "Multi-device",
-        "unknownDevice": "Unknown device",
-        "backedUp": "Backed up",
-        "notBackedUp": "Not backed up",
-        "createdAt": "Added on {date}"
-      },
-      "actions": {
-        "rename": "Rename",
-        "delete": "Delete",
-        "renameTitle": "Rename passkey",
-        "deleteTitle": "Delete passkey?",
-        "deleteDescription": "This passkey will no longer be available for signing in. You may need another sign-in method to access your account.",
-        "name": "Passkey name",
-        "save": "Save changes",
-        "saving": "Saving...",
-        "confirmDelete": "Delete passkey",
-        "deleting": "Deleting...",
-        "cancel": "Cancel",
-        "error": "The operation failed. Please try again."
-      },
       "signIn": {
         "submit": "Sign in with a passkey",
         "loading": "Waiting for your device...",
@@ -383,6 +350,41 @@
       },
       "relativeTime": {
         "lastActive": "Last active {time}"
+      }
+    },
+    "passkeys": {
+      "registration": {
+        "name": "Passkey name",
+        "namePlaceholder": "e.g. MacBook Touch ID",
+        "nameHelper": "Choose a name to recognize this passkey later. This is optional.",
+        "submit": "Add passkey",
+        "submitting": "Waiting for your device...",
+        "success": "Your passkey was registered successfully.",
+        "error": "Unable to register your passkey. Please try again."
+      },
+      "list": {
+        "empty": "You haven't registered any passkeys yet.",
+        "unnamed": "Unnamed passkey",
+        "singleDevice": "Device-bound",
+        "multiDevice": "Multi-device",
+        "unknownDevice": "Unknown device",
+        "backedUp": "Backed up",
+        "notBackedUp": "Not backed up",
+        "createdAt": "Added on {date}"
+      },
+      "actions": {
+        "rename": "Rename",
+        "delete": "Delete",
+        "renameTitle": "Rename passkey",
+        "deleteTitle": "Delete passkey?",
+        "deleteDescription": "This passkey will no longer be available for signing in. You may need another sign-in method to access your account.",
+        "name": "Passkey name",
+        "save": "Save changes",
+        "saving": "Saving...",
+        "confirmDelete": "Delete passkey",
+        "deleting": "Deleting...",
+        "cancel": "Cancel",
+        "error": "The operation failed. Please try again."
       }
     }
   }

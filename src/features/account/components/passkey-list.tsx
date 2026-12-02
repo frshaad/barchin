@@ -15,7 +15,7 @@ import { PasskeyActions } from './passkey-actions'
 export async function PasskeyList() {
   const requestHeaders = await headers()
   const locale = await getLocale()
-  const t = await getTranslations('Auth.passkey')
+  const t = await getTranslations('AccountSettings.passkeys')
 
   const passkeys = await auth.api.listPasskeys({
     headers: requestHeaders,
@@ -30,15 +30,14 @@ export async function PasskeyList() {
   return (
     <Stack spacing={1.5}>
       {passkeys.map((passkey) => {
-        const displayName =
-          passkey.name || getAuthenticatorName(passkey.aaguid) || t('list.unnamed')
+        const name = passkey.name || getAuthenticatorName(passkey.aaguid) || t('list.unnamed')
 
         const deviceType =
           passkey.deviceType === 'multiDevice'
-            ? t('list.multiDevice')
+            ? 'multiDevice'
             : passkey.deviceType === 'singleDevice'
-              ? t('list.singleDevice')
-              : t('list.unknownDevice')
+              ? 'singleDevice'
+              : 'unknownDevice'
 
         const createdAt = passkey.createdAt
           ? dateFormatter.format(new Date(passkey.createdAt))
@@ -46,19 +45,19 @@ export async function PasskeyList() {
 
         return (
           <Paper key={passkey.id} variant="outlined" sx={{ p: 2 }}>
-            <Stack spacing={1}>
+            <Stack spacing={1.5}>
               <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                {displayName}
+                {name}
               </Typography>
 
-              <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
-                <Chip size="small" variant="outlined" label={deviceType} />
+              <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
+                <Chip size="small" variant="outlined" label={t(`list.${deviceType}`)} />
 
                 <Chip
                   size="small"
                   variant="outlined"
                   color={passkey.backedUp ? 'success' : 'default'}
-                  label={passkey.backedUp ? t('list.backedUp') : t('list.notBackedUp')}
+                  label={t(passkey.backedUp ? 'list.backedUp' : 'list.notBackedUp')}
                 />
               </Stack>
 
@@ -68,7 +67,7 @@ export async function PasskeyList() {
                 </Typography>
               )}
 
-              <PasskeyActions id={passkey.id} name={displayName} />
+              <PasskeyActions id={passkey.id} name={name} />
             </Stack>
           </Paper>
         )

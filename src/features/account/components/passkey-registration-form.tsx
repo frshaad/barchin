@@ -13,7 +13,7 @@ import { authClient } from '@/lib/auth/client'
 type Status = 'idle' | 'pending' | 'success' | 'error'
 
 export function PasskeyRegistrationForm() {
-  const t = useTranslations('Auth.passkey')
+  const t = useTranslations('AccountSettings.passkeys')
   const router = useRouter()
 
   const [status, setStatus] = useState<Status>('idle')

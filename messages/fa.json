@@ -81,39 +81,6 @@
       "network": "ارتباط با سرویس برقرار نشد. اتصال اینترنت خود را بررسی کنید."
     },
     "passkey": {
-      "registration": {
-        "name": "نام Passkey",
-        "namePlaceholder": "مثلاً MacBook Touch ID",
-        "nameHelper": "یک نام برای شناسایی این Passkey انتخاب کن. وارد کردن نام اختیاری است.",
-        "submit": "افزودن Passkey",
-        "submitting": "در انتظار پاسخ دستگاه...",
-        "success": "Passkey با موفقیت ثبت شد.",
-        "error": "ثبت Passkey انجام نشد. لطفاً دوباره تلاش کن."
-      },
-      "list": {
-        "empty": "هنوز هیچ Passkey ثبت نکرده‌ای.",
-        "unnamed": "Passkey بدون نام",
-        "singleDevice": "مخصوص یک دستگاه",
-        "multiDevice": "چنددستگاهی",
-        "unknownDevice": "دستگاه ناشناخته",
-        "backedUp": "دارای نسخه پشتیبان",
-        "notBackedUp": "بدون نسخه پشتیبان",
-        "createdAt": "تاریخ ثبت: {date}"
-      },
-      "actions": {
-        "rename": "تغییر نام",
-        "delete": "حذف",
-        "renameTitle": "تغییر نام Passkey",
-        "deleteTitle": "حذف Passkey؟",
-        "deleteDescription": "این Passkey دیگر برای ورود قابل استفاده نخواهد بود. برای دسترسی به حساب، ممکن است به روش ورود دیگری نیاز داشته باشی.",
-        "name": "نام Passkey",
-        "save": "ذخیره تغییرات",
-        "saving": "در حال ذخیره...",
-        "confirmDelete": "حذف Passkey",
-        "deleting": "در حال حذف...",
-        "cancel": "انصراف",
-        "error": "عملیات انجام نشد. لطفاً دوباره تلاش کن."
-      },
       "signIn": {
         "submit": "ورود با Passkey",
         "loading": "در انتظار تأیید دستگاه...",
@@ -383,6 +350,41 @@
       },
       "relativeTime": {
         "lastActive": "آخرین فعالیت {time}"
+      }
+    },
+    "passkeys": {
+      "registration": {
+        "name": "نام Passkey",
+        "namePlaceholder": "مثلاً MacBook Touch ID",
+        "nameHelper": "یک نام برای شناسایی این Passkey انتخاب کن. وارد کردن نام اختیاری است.",
+        "submit": "افزودن Passkey",
+        "submitting": "در انتظار پاسخ دستگاه...",
+        "success": "Passkey با موفقیت ثبت شد.",
+        "error": "ثبت Passkey انجام نشد. لطفاً دوباره تلاش کن."
+      },
+      "list": {
+        "empty": "هنوز هیچ Passkey ثبت نکرده‌ای.",
+        "unnamed": "Passkey بدون نام",
+        "singleDevice": "مخصوص یک دستگاه",
+        "multiDevice": "چنددستگاهی",
+        "unknownDevice": "دستگاه ناشناخته",
+        "backedUp": "دارای نسخه پشتیبان",
+        "notBackedUp": "بدون نسخه پشتیبان",
+        "createdAt": "تاریخ ثبت: {date}"
+      },
+      "actions": {
+        "rename": "تغییر نام",
+        "delete": "حذف",
+        "renameTitle": "تغییر نام Passkey",
+        "deleteTitle": "حذف Passkey؟",
+        "deleteDescription": "این Passkey دیگر برای ورود قابل استفاده نخواهد بود. برای دسترسی به حساب، ممکن است به روش ورود دیگری نیاز داشته باشی.",
+        "name": "نام Passkey",
+        "save": "ذخیره تغییرات",
+        "saving": "در حال ذخیره...",
+        "confirmDelete": "حذف Passkey",
+        "deleting": "در حال حذف...",
+        "cancel": "انصراف",
+        "error": "عملیات انجام نشد. لطفاً دوباره تلاش کن."
       }
     }
   }

@@ -29,33 +29,28 @@ type ActionState =
   | { type: 'error'; action: 'delete' }
 
 export function PasskeyActions({ id, name }: PasskeyActionProps) {
-  const t = useTranslations('Auth.passkey.actions')
+  const t = useTranslations('AccountSettings.passkeys.actions')
   const router = useRouter()
 
   const [state, setState] = useState<ActionState>({ type: 'idle' })
 
   const isPending = state.type === 'saving' || state.type === 'deleting'
 
-  const isEditDialogOpen =
+  const isEditing =
     state.type === 'editing' ||
     state.type === 'saving' ||
     (state.type === 'error' && state.action === 'update')
 
-  const isDeleteDialogOpen =
+  const isDeleting =
     state.type === 'confirming-delete' ||
     state.type === 'deleting' ||
     (state.type === 'error' && state.action === 'delete')
 
-  const editingName =
-    state.type === 'editing' ||
-    state.type === 'saving' ||
-    (state.type === 'error' && state.action === 'update')
-      ? state.name
-      : ''
+  const editingName = isEditing ? state.name : ''
 
   const hasError = state.type === 'error'
 
-  function closeDialogs() {
+  function closeDialog() {
     if (!isPending) {
       setState({ type: 'idle' })
     }
@@ -83,9 +78,6 @@ export function PasskeyActions({ id, name }: PasskeyActionProps) {
           setState({ type: 'idle' })
           router.refresh()
         },
-        onResponse() {
-          setState((current) => (current.type === 'saving' ? { type: 'idle' } : current))
-        },
       },
     )
   }
@@ -110,9 +102,6 @@ export function PasskeyActions({ id, name }: PasskeyActionProps) {
         onSuccess() {
           setState({ type: 'idle' })
           router.refresh()
-        },
-        onResponse() {
-          setState((current) => (current.type === 'deleting' ? { type: 'idle' } : current))
         },
       },
     )
@@ -141,7 +130,7 @@ export function PasskeyActions({ id, name }: PasskeyActionProps) {
         </Button>
       </Stack>
 
-      <Dialog open={isEditDialogOpen} onClose={closeDialogs} fullWidth maxWidth="xs">
+      <Dialog open={isEditing} onClose={closeDialog} fullWidth maxWidth="xs">
         <DialogTitle>{t('renameTitle')}</DialogTitle>
 
         <DialogContent>
@@ -164,7 +153,7 @@ export function PasskeyActions({ id, name }: PasskeyActionProps) {
         </DialogContent>
 
         <DialogActions>
-          <Button onClick={closeDialogs} disabled={isPending}>
+          <Button onClick={closeDialog} disabled={isPending}>
             {t('cancel')}
           </Button>
 
@@ -172,10 +161,7 @@ export function PasskeyActions({ id, name }: PasskeyActionProps) {
             variant="contained"
             onClick={() => void handleUpdate()}
             disabled={
-              (state.type !== 'editing' &&
-                !(state.type === 'error' && state.action === 'update')) ||
-              !editingName.trim() ||
-              editingName.trim() === (name ?? '')
+              !isEditing || isPending || !editingName.trim() || editingName.trim() === (name ?? '')
             }
           >
             {state.type === 'saving' ? t('saving') : t('save')}
@@ -183,7 +169,7 @@ export function PasskeyActions({ id, name }: PasskeyActionProps) {
         </DialogActions>
       </Dialog>
 
-      <Dialog open={isDeleteDialogOpen} onClose={closeDialogs} fullWidth maxWidth="xs">
+      <Dialog open={isDeleting} onClose={closeDialog} fullWidth maxWidth="xs">
         <DialogTitle>{t('deleteTitle')}</DialogTitle>
 
         <DialogContent>
@@ -199,7 +185,7 @@ export function PasskeyActions({ id, name }: PasskeyActionProps) {
         </DialogContent>
 
         <DialogActions>
-          <Button onClick={closeDialogs} disabled={isPending}>
+          <Button onClick={closeDialog} disabled={isPending}>
             {t('cancel')}
           </Button>
 
@@ -207,10 +193,7 @@ export function PasskeyActions({ id, name }: PasskeyActionProps) {
             variant="contained"
             color="error"
             onClick={() => void handleDelete()}
-            disabled={
-              state.type !== 'confirming-delete' &&
-              !(state.type === 'error' && state.action === 'delete')
-            }
+            disabled={!isDeleting || isPending}
           >
             {state.type === 'deleting' ? t('deleting') : t('confirmDelete')}
           </Button>
