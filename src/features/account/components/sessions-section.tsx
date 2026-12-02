@@ -57,6 +57,9 @@ export function SessionsSection() {
         onError() {
           setOperationError('revokeError')
         },
+        onSuccess() {
+          void refresh()
+        },
         onResponse() {
           setAction({ type: 'idle' })
         },

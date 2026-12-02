@@ -15,8 +15,9 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useLocale, useTranslations } from 'next-intl'
 
-import type { Locale } from '@/i18n/routing'
 import type { Session } from '@/lib/auth/server'
+
+import { formatRelativeDate } from '@/lib/formatters/date'
 
 import { parseSessionDevice } from '../utils/session-device'
 
@@ -27,39 +28,34 @@ type SessionItemProps = {
   onRevoke: (token: string) => void
 }
 
-function formatRelativeDate(date: Date | string, locale: Locale) {
-  const seconds = (new Date(date).getTime() - Date.now()) / 1000
-
-  const units: [Intl.RelativeTimeFormatUnit, number][] = [
-    ['year', 60 * 60 * 24 * 365],
-    ['month', 60 * 60 * 24 * 30],
-    ['week', 60 * 60 * 24 * 7],
-    ['day', 60 * 60 * 24],
-    ['hour', 60 * 60],
-    ['minute', 60],
-  ]
-
-  const formatter = new Intl.RelativeTimeFormat(locale, {
-    numeric: 'auto',
-  })
-
-  for (const [unit, threshold] of units) {
-    if (Math.abs(seconds) >= threshold) {
-      return formatter.format(Math.round(seconds / threshold), unit)
-    }
-  }
-
-  return formatter.format(0, 'second')
-}
-
-function isUnavailableIp(ip?: string | null) {
-  return !ip || ip === '::' || ip === '0.0.0.0' || /^0{4}(?::0{4}){7}$/.test(ip)
-}
-
 export function SessionItem({ session, isCurrent, isRevoking, onRevoke }: SessionItemProps) {
   const locale = useLocale()
   const t = useTranslations('AccountSettings.sessions')
+
   const deviceInfo = parseSessionDevice(session.userAgent)
+
+  const DeviceIcon =
+    deviceInfo.device === 'Mobile'
+      ? Smartphone
+      : deviceInfo.device === 'Tablet'
+        ? TabletMac
+        : deviceInfo.device === 'TV'
+          ? Tv
+          : deviceInfo.device === 'Wearable'
+            ? Watch
+            : deviceInfo.device === 'Embedded'
+              ? DevicesOther
+              : deviceInfo.device === 'Desktop'
+                ? LaptopMac
+                : Devices
+
+  const ipAddress =
+    !session.ipAddress ||
+    session.ipAddress === '::' ||
+    session.ipAddress === '0.0.0.0' ||
+    /^0{4}(?::0{4}){7}$/i.test(session.ipAddress)
+      ? t('messages.ipUnavailable')
+      : session.ipAddress
 
   return (
     <Box
@@ -88,21 +84,7 @@ export function SessionItem({ session, isCurrent, isRevoking, onRevoke }: Sessio
             flexShrink: 0,
           }}
         >
-          {deviceInfo.device === 'Mobile' ? (
-            <Smartphone fontSize="medium" />
-          ) : deviceInfo.device === 'Tablet' ? (
-            <TabletMac fontSize="medium" />
-          ) : deviceInfo.device === 'TV' ? (
-            <Tv fontSize="medium" />
-          ) : deviceInfo.device === 'Wearable' ? (
-            <Watch fontSize="medium" />
-          ) : deviceInfo.device === 'Embedded' ? (
-            <DevicesOther fontSize="medium" />
-          ) : deviceInfo.device === 'Desktop' ? (
-            <LaptopMac fontSize="medium" />
-          ) : (
-            <Devices fontSize="medium" />
-          )}
+          <DeviceIcon fontSize="medium" />
         </Box>
 
         <Stack
@@ -114,7 +96,6 @@ export function SessionItem({ session, isCurrent, isRevoking, onRevoke }: Sessio
         >
           <Stack
             direction="row"
-
             sx={{
               alignItems: 'center',
               flexWrap: 'wrap',
@@ -139,9 +120,7 @@ export function SessionItem({ session, isCurrent, isRevoking, onRevoke }: Sessio
           </Stack>
 
           <Typography variant="caption" color="text.secondary">
-            {deviceInfo.os} · {t(`device.${deviceInfo.device}`)}
-            {' · '}
-            {isUnavailableIp(session.ipAddress) ? t('messages.ipUnavailable') : session.ipAddress}
+            {deviceInfo.os} · {t(`device.${deviceInfo.device}`)} · {ipAddress}
           </Typography>
 
           <Typography variant="caption" color="text.secondary">
