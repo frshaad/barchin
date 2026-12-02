@@ -45,16 +45,16 @@ export function useSessions() {
   useEffect(() => {
     let isActive = true
 
-    void fetchSessions().then(
+    fetchSessions().then(
       (sessions) => {
-        if (!isActive) return
-
-        setState({ status: 'success', sessions })
+        if (isActive) {
+          setState({ status: 'success', sessions })
+        }
       },
       (error: unknown) => {
-        if (!isActive) return
-
-        handleError(error)
+        if (isActive) {
+          handleError(error)
+        }
       },
     )
 
@@ -64,18 +64,17 @@ export function useSessions() {
   }, [fetchSessions, handleError])
 
   const refresh = useCallback(async () => {
-    setState((prev) => {
-      if (prev.status === 'loading') return prev
+    setState((current) => {
+      if (current.status === 'loading') return current
 
       return {
         status: 'refreshing',
-        sessions: prev.sessions,
+        sessions: current.sessions,
       }
     })
 
     try {
       const sessions = await fetchSessions()
-
       setState({ status: 'success', sessions })
     } catch (error) {
       handleError(error)

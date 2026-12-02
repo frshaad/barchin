@@ -39,6 +39,10 @@ export function createAuthOptions(prisma: PrismaClient) {
       provider: 'postgresql',
     }),
 
+    session: {
+      freshAge: 0,
+    },
+
     emailAndPassword: {
       enabled: true,
       autoSignIn: true,

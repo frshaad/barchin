@@ -352,6 +352,7 @@
         "refreshing": "Refreshing",
         "revoke": "Revoke",
         "revokeOthers": "Revoke other sessions",
+        "revokeAll": "Sign out all sessions",
         "retry": "Retry"
       },
       "device": {
@@ -368,11 +369,15 @@
         "loadError": "Failed to load sessions.",
         "revokeError": "Failed to revoke session. Please try again.",
         "revokeOthersError": "Failed to revoke other sessions. Please try again.",
+        "revokeAllError": "Failed to sign out all sessions. Please try again.",
         "empty": "No active sessions."
       },
       "dialog": {
         "revokeOthersTitle": "Revoke other sessions?",
         "revokeOthersDescription": "All other sessions will be signed out. Your current session will remain active.",
+        "revokeAllTitle": "Sign out all sessions?",
+        "revokeAllDescription": "You will be signed out of your account on all devices.",
+        "revokeAllConfirm": "Sign out all",
         "confirm": "Revoke sessions",
         "cancel": "Cancel"
       },

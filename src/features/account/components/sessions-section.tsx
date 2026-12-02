@@ -15,80 +15,112 @@ import Typography from '@mui/material/Typography'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
+import { useRouter } from '@/i18n/navigation'
 import { authClient } from '@/lib/auth/client'
 
 import { useSessions } from '../hooks/use-sessions'
 import { SessionItem } from './session-item'
 import { SessionsSkeleton } from './sessions-skeleton'
 
+type SessionAction =
+  | { type: 'idle' }
+  | { type: 'revoke-session'; token: string }
+  | { type: 'revoke-others' }
+  | { type: 'revoke-all' }
+
+type ConfirmAction = 'others' | 'all' | null
+
+type OperationError = 'revokeError' | 'revokeOthersError' | 'revokeAllError'
+
 export function SessionsSection() {
   const t = useTranslations('AccountSettings.sessions')
+  const router = useRouter()
 
   const { data: sessionData } = authClient.useSession()
   const { sessions, status, isLoading, isRefreshing, refresh } = useSessions()
 
-  const [revokingToken, setRevokingToken] = useState<string | null>(null)
-  const [isRevokingOthers, setIsRevokingOthers] = useState(false)
-  const [confirmRevokeOthers, setConfirmRevokeOthers] = useState(false)
-  const [operationError, setOperationError] = useState<'revokeError' | 'revokeOthersError' | null>(
-    null,
-  )
+  const [action, setAction] = useState<SessionAction>({ type: 'idle' })
+  const [confirmAction, setConfirmAction] = useState<ConfirmAction>(null)
+  const [operationError, setOperationError] = useState<OperationError | null>(null)
 
   const currentToken = sessionData?.session.token
-  const isBusy = revokingToken !== null || isRevokingOthers
+  const isBusy = action.type !== 'idle'
 
-  function handleRevokeSession(token: string) {
-    setOperationError(null)
-    setRevokingToken(token)
-
-    authClient
-      .revokeSession({ token })
-      .then(({ error }) => {
-        if (error) {
+  async function handleRevokeSession(token: string) {
+    await authClient.revokeSession(
+      { token },
+      {
+        onRequest() {
+          setAction({ type: 'revoke-session', token })
+          setOperationError(null)
+        },
+        onError() {
           setOperationError('revokeError')
-          setRevokingToken(null)
-          return
-        }
-
-        refresh().then(
-          () => setRevokingToken(null),
-          () => setRevokingToken(null),
-        )
-      })
-      .catch(() => {
-        setOperationError('revokeError')
-        setRevokingToken(null)
-      })
+        },
+        onResponse() {
+          setAction({ type: 'idle' })
+        },
+      },
+    )
   }
 
-  function handleRevokeOthers() {
-    setOperationError(null)
-    setIsRevokingOthers(true)
-    setConfirmRevokeOthers(false)
-
-    authClient
-      .revokeOtherSessions()
-      .then(({ error }) => {
-        if (error) {
+  async function handleRevokeOthers() {
+    await authClient.revokeOtherSessions(
+      {},
+      {
+        onRequest() {
+          setAction({ type: 'revoke-others' })
+          setConfirmAction(null)
+          setOperationError(null)
+        },
+        onError() {
           setOperationError('revokeOthersError')
-          setIsRevokingOthers(false)
-          return
-        }
+        },
+        onSuccess() {
+          void refresh()
+        },
+        onResponse() {
+          setAction({ type: 'idle' })
+        },
+      },
+    )
+  }
 
-        refresh().then(
-          () => setIsRevokingOthers(false),
-          () => setIsRevokingOthers(false),
-        )
-      })
-      .catch(() => {
-        setOperationError('revokeOthersError')
-        setIsRevokingOthers(false)
-      })
+  async function handleRevokeAll() {
+    await authClient.revokeSessions(
+      {},
+      {
+        onRequest() {
+          setAction({ type: 'revoke-all' })
+          setConfirmAction(null)
+          setOperationError(null)
+        },
+        onError() {
+          setOperationError('revokeAllError')
+        },
+        onSuccess() {
+          router.replace('/login')
+        },
+        onResponse() {
+          setAction({ type: 'idle' })
+        },
+      },
+    )
+  }
+
+  function handleConfirmAction() {
+    if (confirmAction === 'others') {
+      void handleRevokeOthers()
+    } else if (confirmAction === 'all') {
+      void handleRevokeAll()
+    }
   }
 
   if (isLoading) {
     return <SessionsSkeleton />
   }
+
+  const hasOtherSessions = sessions.some((item) => item.token !== currentToken)
 
   return (
     <Stack spacing={2}>
@@ -133,13 +165,13 @@ export function SessionsSection() {
             </Stack>
           </Button>
 
-          {sessions.some((item) => item.token !== currentToken) && (
+          {hasOtherSessions && (
             <Button
               variant="outlined"
               color="error"
               size="small"
               startIcon={<Logout />}
-              onClick={() => setConfirmRevokeOthers(true)}
+              onClick={() => setConfirmAction('others')}
               disabled={isBusy}
             >
               {t('actions.revokeOthers')}
@@ -189,36 +221,45 @@ export function SessionsSection() {
               key={item.id}
               session={item}
               isCurrent={item.token === currentToken}
-              isRevoking={revokingToken === item.token}
+              isRevoking={action.type === 'revoke-session' && action.token === item.token}
               onRevoke={handleRevokeSession}
             />
           ))}
         </Stack>
       )}
 
-      <Dialog open={confirmRevokeOthers} onClose={() => setConfirmRevokeOthers(false)}>
-        <DialogTitle>{t('dialog.revokeOthersTitle')}</DialogTitle>
+      {sessions.length > 0 && (
+        <Button
+          variant="outlined"
+          color="error"
+          startIcon={<Logout />}
+          onClick={() => setConfirmAction('all')}
+          disabled={isBusy}
+        >
+          {t('actions.revokeAll')}
+        </Button>
+      )}
+
+      <Dialog open={confirmAction !== null} onClose={() => setConfirmAction(null)}>
+        <DialogTitle>
+          {t(confirmAction === 'all' ? 'dialog.revokeAllTitle' : 'dialog.revokeOthersTitle')}
+        </DialogTitle>
 
         <DialogContent>
           <Typography variant="body2" color="text.secondary">
-            {t('dialog.revokeOthersDescription')}
+            {t(
+              confirmAction === 'all'
+                ? 'dialog.revokeAllDescription'
+                : 'dialog.revokeOthersDescription',
+            )}
           </Typography>
         </DialogContent>
 
         <DialogActions>
-          <Button onClick={() => setConfirmRevokeOthers(false)}>{t('dialog.cancel')}</Button>
+          <Button onClick={() => setConfirmAction(null)}>{t('dialog.cancel')}</Button>
 
-          <Button
-            color="error"
-            variant="contained"
-            onClick={handleRevokeOthers}
-            disabled={isRevokingOthers}
-          >
-            {isRevokingOthers ? (
-              <CircularProgress size={20} color="inherit" />
-            ) : (
-              t('dialog.confirm')
-            )}
+          <Button color="error" variant="contained" onClick={handleConfirmAction} disabled={isBusy}>
+            {t(confirmAction === 'all' ? 'dialog.revokeAllConfirm' : 'dialog.confirm')}
           </Button>
         </DialogActions>
       </Dialog>
