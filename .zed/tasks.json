@@ -1,0 +1,101 @@
+[
+  {
+    "label": "Dev Server",
+    "command": "pnpm run dev",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "never",
+    "save": "all"
+  },
+  {
+    "label": "Build",
+    "command": "pnpm run build",
+    "reveal": "always",
+    "hide": "on_success",
+    "save": "all"
+  },
+  {
+    "label": "Typecheck",
+    "command": "pnpm run typecheck",
+    "reveal": "always",
+    "hide": "on_success",
+    "save": "all"
+  },
+  {
+    "label": "Lint",
+    "command": "pnpm run lint",
+    "reveal": "always",
+    "hide": "on_success",
+    "save": "all"
+  },
+  {
+    "label": "Lint Fix",
+    "command": "pnpm run lint:fix",
+    "reveal": "always",
+    "save": "all"
+  },
+  {
+    "label": "Format",
+    "command": "pnpm run fmt",
+    "reveal": "always",
+    "hide": "on_success",
+    "save": "all"
+  },
+  {
+    "label": "Check All",
+    "command": "pnpm run check",
+    "reveal": "always",
+    "hide": "on_success",
+    "save": "all"
+  },
+  {
+    "label": "Update Packages (Interactive)",
+    "command": "pnpm up -L -i",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "save": "all"
+  },
+  {
+    "label": "Check Outdated Packages",
+    "command": "pnpm outdated",
+    "reveal": "always",
+    "hide": "on_success"
+  },
+  {
+    "label": "Prisma Studio",
+    "command": "pnpm run db:studio",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "never",
+    "save": "all"
+  },
+  {
+    "label": "Prisma Format",
+    "command": "pnpm run db:fmt",
+    "reveal": "always",
+    "hide": "on_success",
+    "save": "all"
+  },
+  {
+    "label": "Prisma Validate",
+    "command": "pnpm run db:validate",
+    "reveal": "always",
+    "hide": "on_success",
+    "save": "all"
+  },
+  {
+    "label": "Prisma Generate",
+    "command": "pnpm run db:generate",
+    "reveal": "always",
+    "hide": "on_success",
+    "save": "all"
+  },
+  {
+    "label": "Prisma Migrate",
+    "command": "pnpm run db:migrate",
+    "reveal": "always",
+    "save": "all"
+  }
+]
