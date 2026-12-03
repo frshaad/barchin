@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-export default async function PasswordPage() {
+export default async function SecurityPage() {
   const [session, t] = await Promise.all([
     requireSessionOrRedirect({
       callbackURL: '/account/settings/security',
