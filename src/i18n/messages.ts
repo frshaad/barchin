@@ -4,8 +4,8 @@ import type { Locale } from '@/i18n/routing'
 export type Messages = typeof faMessages
 
 const messageLoaders = {
-  en: () => import('@/../messages/en.json').then(({ default: messages }) => messages),
-  fa: () => import('@/../messages/fa.json').then(({ default: messages }) => messages),
+  en: async () => (await import('@/../messages/en.json')).default,
+  fa: async () => (await import('@/../messages/fa.json')).default,
 } satisfies Record<Locale, () => Promise<Messages>>
 
 export function getMessagesForLocale(locale: Locale): Promise<Messages> {

@@ -265,142 +265,140 @@
   },
 
   "AccountSettings": {
-    "AccountSettings": {
-      "profile": {
-        "title": "Profile information",
-        "description": "Manage your account's display name.",
-        "name": "Display name",
-        "email": "Email address",
-        "save": "Save changes",
-        "success": "Your profile has been updated successfully.",
-        "errors": {
-          "updateFailed": "Could not update your profile. Please try again."
-        },
-        "validation": {
-          "nameTooShort": "Name must be at least 2 characters.",
-          "nameTooLong": "Name cannot exceed 32 characters."
-        }
+    "profile": {
+      "title": "Profile information",
+      "description": "Manage your account's display name.",
+      "name": "Display name",
+      "email": "Email address",
+      "save": "Save changes",
+      "success": "Your profile has been updated successfully.",
+      "errors": {
+        "updateFailed": "Could not update your profile. Please try again."
       },
-      "security": {
-        "title": "Security",
-        "description": "Manage your password, passkeys, and active sessions to keep your account secure.",
-        "password": {
-          "title": "Password",
-          "description": "Change your password or set one if you signed up using a social account."
-        },
-        "passkeys": {
-          "title": "Passkeys",
-          "description": "Add and manage passkeys to sign in securely without a password."
-        },
-        "sessions": {
-          "title": "Active sessions",
-          "description": "Review and manage devices that are currently signed in to your account."
-        }
-      },
+      "validation": {
+        "nameTooShort": "Name must be at least 2 characters.",
+        "nameTooLong": "Name cannot exceed 32 characters."
+      }
+    },
+    "security": {
+      "title": "Security",
+      "description": "Manage your password, passkeys, and active sessions to keep your account secure.",
       "password": {
-        "title": "Change password",
-        "description": "For your account security, change your password periodically.",
-        "currentPassword": "Current password",
-        "newPassword": "New password",
-        "confirmPassword": "Confirm new password",
-        "showPassword": "Show password",
-        "hidePassword": "Hide password",
-        "revokeOtherSessions": "Sign out of other active sessions",
-        "save": "Change password",
-        "success": "Your password has been changed successfully.",
-        "setPassword": "Set password",
-        "setSuccess": "Your password has been set successfully.",
-        "errors": {
-          "changeFailed": "Unable to change your password. Check your current password and try again.",
-          "setFailed": "Unable to set your password. Please try again.",
-          "currentPasswordIncorrect": "Your current password is incorrect."
-        },
-        "validation": {
-          "currentPasswordRequired": "Current password is required.",
-          "passwordTooShort": "Password must be at least 8 characters.",
-          "passwordTooLong": "Password must not exceed 128 characters.",
-          "confirmPasswordRequired": "Password confirmation is required.",
-          "passwordsDoNotMatch": "Passwords do not match.",
-          "passwordMustBeDifferent": "The new password must be different from the current one."
-        }
+        "title": "Password",
+        "description": "Change your password or set one if you signed up using a social account."
       },
       "passkeys": {
-        "registration": {
-          "name": "Passkey name",
-          "namePlaceholder": "e.g. MacBook Touch ID",
-          "nameHelper": "Choose a name to recognize this passkey later. This is optional.",
-          "submit": "Add passkey",
-          "submitting": "Waiting for your device...",
-          "success": "Your passkey was registered successfully.",
-          "error": "Unable to register your passkey. Please try again."
-        },
-        "list": {
-          "empty": "You haven't registered any passkeys yet.",
-          "unnamed": "Unnamed passkey",
-          "singleDevice": "Device-bound",
-          "multiDevice": "Multi-device",
-          "unknownDevice": "Unknown device",
-          "backedUp": "Backed up",
-          "notBackedUp": "Not backed up",
-          "createdAt": "Added on {date}"
-        },
-        "actions": {
-          "rename": "Rename",
-          "delete": "Delete",
-          "renameTitle": "Rename passkey",
-          "deleteTitle": "Delete passkey?",
-          "deleteDescription": "This passkey will no longer be available for signing in. You may need another sign-in method to access your account.",
-          "name": "Passkey name",
-          "save": "Save changes",
-          "saving": "Saving...",
-          "confirmDelete": "Delete passkey",
-          "deleting": "Deleting...",
-          "cancel": "Cancel",
-          "error": "The operation failed. Please try again."
-        }
+        "title": "Passkeys",
+        "description": "Add and manage passkeys to sign in securely without a password."
       },
       "sessions": {
-        "count": "{count, plural, =0 {No active sessions} one {# active session} other {# active sessions}}",
-        "status": {
-          "current": "Current"
-        },
-        "actions": {
-          "refresh": "Refresh",
-          "refreshing": "Refreshing",
-          "revoke": "Revoke",
-          "revokeOthers": "Revoke other sessions",
-          "revokeAll": "Sign out all sessions",
-          "retry": "Retry"
-        },
-        "device": {
-          "Desktop": "Desktop",
-          "Mobile": "Mobile",
-          "Tablet": "Tablet",
-          "TV": "TV",
-          "Wearable": "Wearable",
-          "Embedded": "Embedded",
-          "Unknown": "Unknown device"
-        },
-        "messages": {
-          "ipUnavailable": "IP unavailable",
-          "loadError": "Failed to load sessions.",
-          "revokeError": "Failed to revoke session. Please try again.",
-          "revokeOthersError": "Failed to revoke other sessions. Please try again.",
-          "revokeAllError": "Failed to sign out all sessions. Please try again.",
-          "empty": "No active sessions."
-        },
-        "dialog": {
-          "revokeOthersTitle": "Revoke other sessions?",
-          "revokeOthersDescription": "All other sessions will be signed out. Your current session will remain active.",
-          "revokeAllTitle": "Sign out all sessions?",
-          "revokeAllDescription": "You will be signed out of your account on all devices.",
-          "revokeAllConfirm": "Sign out all",
-          "confirm": "Revoke sessions",
-          "cancel": "Cancel"
-        },
-        "relativeTime": {
-          "lastActive": "Last active {time}"
-        }
+        "title": "Active sessions",
+        "description": "Review and manage devices that are currently signed in to your account."
+      }
+    },
+    "password": {
+      "title": "Change password",
+      "description": "For your account security, change your password periodically.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "revokeOtherSessions": "Sign out of other active sessions",
+      "save": "Change password",
+      "success": "Your password has been changed successfully.",
+      "setPassword": "Set password",
+      "setSuccess": "Your password has been set successfully.",
+      "errors": {
+        "changeFailed": "Unable to change your password. Check your current password and try again.",
+        "setFailed": "Unable to set your password. Please try again.",
+        "currentPasswordIncorrect": "Your current password is incorrect."
+      },
+      "validation": {
+        "currentPasswordRequired": "Current password is required.",
+        "passwordTooShort": "Password must be at least 8 characters.",
+        "passwordTooLong": "Password must not exceed 128 characters.",
+        "confirmPasswordRequired": "Password confirmation is required.",
+        "passwordsDoNotMatch": "Passwords do not match.",
+        "passwordMustBeDifferent": "The new password must be different from the current one."
+      }
+    },
+    "passkeys": {
+      "registration": {
+        "name": "Passkey name",
+        "namePlaceholder": "e.g. MacBook Touch ID",
+        "nameHelper": "Choose a name to recognize this passkey later. This is optional.",
+        "submit": "Add passkey",
+        "submitting": "Waiting for your device...",
+        "success": "Your passkey was registered successfully.",
+        "error": "Unable to register your passkey. Please try again."
+      },
+      "list": {
+        "empty": "You haven't registered any passkeys yet.",
+        "unnamed": "Unnamed passkey",
+        "singleDevice": "Device-bound",
+        "multiDevice": "Multi-device",
+        "unknownDevice": "Unknown device",
+        "backedUp": "Backed up",
+        "notBackedUp": "Not backed up",
+        "createdAt": "Added on {date}"
+      },
+      "actions": {
+        "rename": "Rename",
+        "delete": "Delete",
+        "renameTitle": "Rename passkey",
+        "deleteTitle": "Delete passkey?",
+        "deleteDescription": "This passkey will no longer be available for signing in. You may need another sign-in method to access your account.",
+        "name": "Passkey name",
+        "save": "Save changes",
+        "saving": "Saving...",
+        "confirmDelete": "Delete passkey",
+        "deleting": "Deleting...",
+        "cancel": "Cancel",
+        "error": "The operation failed. Please try again."
+      }
+    },
+    "sessions": {
+      "count": "{count, plural, =0 {No active sessions} one {# active session} other {# active sessions}}",
+      "status": {
+        "current": "Current"
+      },
+      "actions": {
+        "refresh": "Refresh",
+        "refreshing": "Refreshing",
+        "revoke": "Revoke",
+        "revokeOthers": "Revoke other sessions",
+        "revokeAll": "Sign out all sessions",
+        "retry": "Retry"
+      },
+      "device": {
+        "Desktop": "Desktop",
+        "Mobile": "Mobile",
+        "Tablet": "Tablet",
+        "TV": "TV",
+        "Wearable": "Wearable",
+        "Embedded": "Embedded",
+        "Unknown": "Unknown device"
+      },
+      "messages": {
+        "ipUnavailable": "IP unavailable",
+        "loadError": "Failed to load sessions.",
+        "revokeError": "Failed to revoke session. Please try again.",
+        "revokeOthersError": "Failed to revoke other sessions. Please try again.",
+        "revokeAllError": "Failed to sign out all sessions. Please try again.",
+        "empty": "No active sessions."
+      },
+      "dialog": {
+        "revokeOthersTitle": "Revoke other sessions?",
+        "revokeOthersDescription": "All other sessions will be signed out. Your current session will remain active.",
+        "revokeAllTitle": "Sign out all sessions?",
+        "revokeAllDescription": "You will be signed out of your account on all devices.",
+        "revokeAllConfirm": "Sign out all",
+        "confirm": "Revoke sessions",
+        "cancel": "Cancel"
+      },
+      "relativeTime": {
+        "lastActive": "Last active {time}"
       }
     }
   }
